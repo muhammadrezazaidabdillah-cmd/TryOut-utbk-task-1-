@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRY OUT UTBK SNBT 2026 - Prediksi & Terintegrasi</title>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
+    <style>
+        * { -webkit-user-select: none; -ms-user-select: none; user-select: none; }
+        input[type="radio"], input[type="text"] { -webkit-user-select: auto; -ms-user-select: auto; user-select: auto; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%); padding: 20px; color: #1e293b; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .container { width: 100%; max-width: 850px; background: #ffffff; padding: 40px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.08); border: 1px solid #f1f5f9; }
+        #loginContainer { text-align: center; }
+        .login-logo { font-size: 48px; margin-bottom: 10px; }
+        .login-header { margin-bottom: 40px; }
+        .login-header h1 { color: #0f172a; margin-bottom: 10px; font-weight: 800; font-size: 32px; letter-spacing: -0.5px;}
+        .login-header p { color: #64748b; font-size: 16px; }
+        .form-group { margin-bottom: 25px; text-align: left; }
+        .form-group label { font-weight: 600; display: block; margin-bottom: 10px; color: #334155; font-size: 15px;}
+        .form-group input { width: 100%; padding: 16px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 16px; font-family: inherit; box-sizing: border-box; transition: all 0.3s ease; background-color: #f8fafc; }
+        .form-group input:focus { outline: none; border-color: #3b82f6; background-color: #fff; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
+        .btn-start { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: white; border: none; padding: 18px 30px; font-size: 18px; font-weight: 700; border-radius: 12px; cursor: pointer; width: 100%; transition: all 0.3s ease; margin-top: 15px; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2); font-family: inherit; }
+        .btn-start:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(37, 99, 235, 0.3); }
+
+        #quizContainer { display: none; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .subtes-info { display: flex; flex-direction: column; }
+        .subtes-title { font-size: 24px; color: #0f172a; font-weight: 800; margin-bottom: 5px; }
+        .subtes-progress { font-size: 15px; color: #64748b; font-weight: 500; }
+        .timer-box { background: #fef2f2; border: 2px solid #fee2e2; padding: 12px 24px; border-radius: 12px; text-align: center; }
+        .timer-box span { font-size: 24px; font-weight: 800; color: #ef4444; display: block; font-variant-numeric: tabular-nums;}
+        .timer-label { font-size: 12px; color: #ef4444; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; margin-bottom: 2px;}
+        .progress-bar-bg { width: 100%; height: 8px; background-color: #e2e8f0; border-radius: 10px; margin-bottom: 30px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #60a5fa); width: 0%; transition: width 0.4s ease; border-radius: 10px; }
+
+        .question-number { font-size: 15px; font-weight: 700; margin-bottom: 15px; color: #3b82f6; background: #eff6ff; padding: 8px 16px; border-radius: 8px; display: inline-block; border: 1px solid #bfdbfe;}
+        .question-text { font-size: 18px; margin-bottom: 30px; line-height: 1.7; color: #1e293b; font-weight: 500;}
+        .options { list-style-type: none; padding: 0; }
+        .options li { margin-bottom: 15px; }
+        .options label { cursor: pointer; padding: 16px 20px; display: flex; align-items: flex-start; background: #f8fafc; border-radius: 12px; border: 2px solid #e2e8f0; transition: all 0.2s ease; font-size: 16px; font-weight: 500; color: #475569; }
+        .options label:hover { background: #f1f5f9; border-color: #cbd5e1; transform: translateY(-1px); }
+        .options label:has(input:checked) { background: #eff6ff; border-color: #3b82f6; color: #1e40af; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1); }
+        .options input { margin-right: 15px; margin-top: 4px; transform: scale(1.3); cursor: pointer; accent-color: #3b82f6; }
+        
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 40px; border-top: 2px solid #f1f5f9; padding-top: 30px; }
+        .btn { padding: 14px 28px; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 16px; transition: all 0.2s ease; font-family: inherit;}
+        .btn:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; box-shadow: none; transform: none;}
+        .btn-prev { background: #f1f5f9; color: #475569; }
+        .btn-prev:hover:not(:disabled) { background: #e2e8f0; color: #1e293b; }
+        .btn-next { background: #3b82f6; color: white; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2); }
+        .btn-next:hover:not(:disabled) { background: #2563eb; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(59, 130, 246, 0.3); }
+        .btn-finish-subtest { background: #f59e0b; color: white; display: none; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2); }
+        .btn-finish-subtest:hover { background: #d97706; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(245, 158, 11, 0.3); }
+        
+        #resultContainer { display: none; text-align: center; }
+        .result-header h2 { font-size: 32px; font-weight: 800; color: #0f172a; margin-bottom: 5px; }
+        .result-header p { font-size: 18px; color: #64748b; }
+        .score-box { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #bfdbfe; border-radius: 16px; padding: 40px; margin: 30px 0; }
+        .score-box p { font-size: 18px; font-weight: 600; color: #1e40af; margin-bottom: 10px;}
+        .final-score { font-size: 72px; color: #1d4ed8; font-weight: 800; margin: 0; line-height: 1; letter-spacing: -2px;}
+        .table-result { width: 100%; border-collapse: collapse; margin-top: 30px; overflow: hidden; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .table-result th, .table-result td { padding: 16px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+        .table-result th { background: #f8fafc; font-weight: 700; color: #475569; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;}
+        .table-result tr:last-child td { border-bottom: none; }
+        .text-left { text-align: left !important; }
+
+        @media (max-width: 600px) { body { padding: 10px; } .container { padding: 25px 20px; border-radius: 16px; } .header { flex-direction: column; align-items: flex-start; gap: 15px; } .timer-box { width: 100%; box-sizing: border-box; } .nav-buttons { flex-direction: column-reverse; gap: 10px; } .btn { width: 100%; } .final-score { font-size: 56px; } }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="loginContainer">
+        <div class="login-logo">🎓</div>
+        <div class="login-header">
+            <h1>TRY OUT SNBT 2026</h1>
+            <p>Sistem ini terintegrasi. Nilai akan otomatis terkirim ke email pengawas.</p>
+        </div>
+        <div class="form-group">
+            <label for="inputNama">Nama Lengkap</label>
+            <input type="text" id="inputNama" placeholder="Masukkan nama lengkap Anda" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label for="inputSekolah">Asal Sekolah</label>
+            <input type="text" id="inputSekolah" placeholder="Contoh: SMAN 1 Pakue" autocomplete="off">
+        </div>
+        <button class="btn-start" onclick="mulaiUjian()">Mulai Ujian Sekarang</button>
+        <p style="font-size: 13px; color: #94a3b8; margin-top: 20px; font-weight: 500;">⏳ Waktu 195 menit akan berjalan otomatis setelah ujian dimulai.</p>
+    </div>
+
+    <div class="container" id="quizContainer">
+        <div class="header">
+            <div class="subtes-info">
+                <div class="subtes-title" id="subtesTitle">Memuat Subtes...</div>
+                <div class="subtes-progress" id="subtesProgress">Subtes 1 dari 7</div>
+            </div>
+            <div class="timer-box">
+                <div class="timer-label">Sisa Waktu</div>
+                <span id="timeDisplay">00:00</span>
+            </div>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+        <div class="question-number" id="questionNumber">Soal No. 1</div>
+        <div class="question-text" id="questionText">Memuat soal...</div>
+        <ul class="options" id="optionsList"></ul>
+        <div class="nav-buttons">
+            <button class="btn btn-prev" id="btnPrev" onclick="prevQuestion()">Sebelumnya</button>
+            <button class="btn btn-next" id="btnNext" onclick="nextQuestion()">Selanjutnya</button>
+            <button class="btn btn-finish-subtest" id="btnFinishSubtest" onclick="nextSubtest(false)">Selesaikan Subtes</button>
+        </div>
+    </div>
+
+    <div class="container" id="resultContainer">
+        <div class="result-header">
+            <h2>🎉 Ujian Selesai!</h2>
+            <p>Kerja bagus, <strong id="hasilNama" style="color:#0f172a;">Peserta</strong> dari <strong id="hasilSekolah" style="color:#0f172a;">Sekolah</strong>.</p>
+        </div>
+        <div class="score-box">
+            <p>Estimasi Skor Total Anda (Skala 1000)</p>
+            <div class="final-score" id="totalScoreDisplay">0</div>
+        </div>
+        <p style="color: #10b981; font-weight: 600; font-size: 14px;">✓ Hasil telah dikirim ke accmobile895@gmail.com</p>
+        <table class="table-result">
+            <thead>
+                <tr><th class="text-left">Subtes</th><th>Jml Soal</th><th>Benar</th><th>Salah</th><th>Kosong</th></tr>
+            </thead>
+            <tbody id="resultTableBody"></tbody>
+        </table>
+    </div>
+
+<script>
+    let namaPeserta = ""; let asalSekolah = "";
+
+    function mulaiUjian() {
+        namaPeserta = document.getElementById('inputNama').value.trim();
+        asalSekolah = document.getElementById('inputSekolah').value.trim();
+        if (namaPeserta === "" || asalSekolah === "") { alert("Mohon isi form identitas terlebih dahulu!"); return; }
+        document.getElementById('loginContainer').style.display = 'none';
+        document.getElementById('quizContainer').style.display = 'block';
+        initTryout();
+    }
+
+    // === DATABASE SOAL UTBK HOTS 2026 - LENGKAP 160 SOAL ===
+    const utbkData = [
+        // ========== SUBTES 1: PENALARAN UMUM (30 SOAL) ==========
+        {
+            title: "Penalaran Umum",
+            duration: 30 * 60,
+            questions: [
+                // LOGIKA FORMAL & SILOGISME
+                { 
+                    text: "Perhatikan pernyataan berikut:<br><br>Premis 1: Semua kebijakan yang pro-lingkungan akan mendapat dukungan dari aktivis.<br>Premis 2: Beberapa kebijakan pemerintah adalah kebijakan pro-lingkungan.<br>Premis 3: Kebijakan X adalah kebijakan pemerintah yang mendapat dukungan dari aktivis.<br><br>Manakah kesimpulan yang PASTI benar berdasarkan premis di atas?",
+                    options: [
+                        "Kebijakan X adalah kebijakan pro-lingkungan.",
+                        "Kebijakan X mungkin merupakan kebijakan pro-lingkungan.",
+                        "Semua kebijakan pemerintah mendapat dukungan aktivis.",
+                        "Tidak ada kebijakan pemerintah yang ditolak aktivis.",
+                        "Aktivis hanya mendukung kebijakan pro-lingkungan."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Jika inflasi tinggi, maka suku bunga naik. Jika suku bunga naik, maka investasi menurun ATAU tabungan meningkat. Jika investasi menurun, maka pengangguran naik. Diketahui bahwa pengangguran tidak naik dan tabungan tidak meningkat.<br><br>Kesimpulan yang valid adalah...",
+                    options: [
+                        "Inflasi tinggi dan suku bunga naik.",
+                        "Inflasi tidak tinggi.",
+                        "Suku bunga naik tetapi investasi tidak menurun.",
+                        "Tabungan meningkat atau inflasi rendah.",
+                        "Tidak dapat ditentukan."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Perhatikan argumen berikut:<br><br>'Kota-kota besar di negara maju memiliki sistem transportasi publik yang efisien. Jakarta adalah kota besar. Oleh karena itu, Jakarta memiliki sistem transportasi publik yang efisien.'<br><br>Kelemahan logika dalam argumen tersebut adalah...",
+                    options: [
+                        "Premis pertama tidak dapat dibuktikan kebenarannya.",
+                        "Kesimpulan tidak mengikuti premis karena Jakarta bukan di negara maju.",
+                        "Generalisasi yang terlalu luas dari premis pertama.",
+                        "Tidak ada hubungan antara kota besar dan transportasi publik.",
+                        "Argumen bersifat sirkuler."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Dalam suatu penelitian:<br>- Jika sampel terkontaminasi, maka hasil tidak valid.<br>- Jika prosedur tidak diikuti, maka sampel terkontaminasi.<br>- Jika alat tidak dikalibrasi, maka prosedur tidak diikuti.<br>- Hasil penelitian Dr. Anita dinyatakan valid.<br><br>Manakah yang PASTI benar tentang penelitian Dr. Anita?",
+                    options: [
+                        "Alat telah dikalibrasi.",
+                        "Prosedur diikuti dengan benar.",
+                        "Sampel tidak terkontaminasi.",
+                        "Semua pernyataan di atas benar.",
+                        "Hanya pernyataan C yang pasti benar."
+                    ],
+                    answer: 3
+                },
+                {
+                    text: "Perhatikan pernyataan:<br><br>P: Tidak benar bahwa semua politisi korup.<br>Q: Ada politisi yang tidak korup.<br>R: Semua politisi tidak korup.<br>S: Tidak ada politisi yang korup.<br><br>Pernyataan yang EKUIVALEN secara logis dengan P adalah...",
+                    options: [
+                        "Q saja",
+                        "R saja",
+                        "S saja",
+                        "Q dan R",
+                        "R dan S"
+                    ],
+                    answer: 0
+                },
+                // PENALARAN ANALITIK & POSISI
+                {
+                    text: "Enam orang (P, Q, R, S, T, U) duduk mengelilingi meja bundar. Diketahui:<br>- P duduk berhadapan dengan Q<br>- R duduk di sebelah kanan P<br>- S tidak duduk bersebelahan dengan T<br>- U duduk di sebelah kiri Q<br><br>Siapa yang duduk berhadapan dengan R?",
+                    options: ["S", "T", "U", "P", "Q"],
+                    answer: 2
+                },
+                {
+                    text: "Lima buku (Fisika, Kimia, Biologi, Matematika, Bahasa) disusun dalam satu rak dari kiri ke kanan dengan aturan:<br>- Fisika harus di sebelah kiri Kimia<br>- Biologi tidak boleh di ujung<br>- Matematika harus bersebelahan dengan Bahasa<br>- Kimia ada di posisi ketiga<br><br>Buku apa yang ada di posisi pertama (paling kiri)?",
+                    options: ["Fisika", "Matematika", "Bahasa", "Biologi", "Fisika atau Matematika"],
+                    answer: 0
+                },
+                {
+                    text: "Dalam sebuah turnamen catur, 4 pemain (A, B, C, D) bermain sistem setengah kompetisi (setiap pemain bertemu sekali). Hasil pertandingan:<br>- A mengalahkan B dan C<br>- B mengalahkan D<br>- C mengalahkan D<br>- Pertandingan A vs D berakhir seri<br><br>Jika menang = 3 poin, seri = 1 poin, kalah = 0 poin, siapa juaranya?",
+                    options: ["A dengan 7 poin", "A dengan 6 poin", "B dengan 4 poin", "A dan C seri di puncak", "Tidak dapat ditentukan"],
+                    answer: 0
+                },
+                {
+                    text: "Sebuah perusahaan memiliki 5 divisi: Keuangan (K), Pemasaran (P), Produksi (Pr), SDM (S), dan IT (I). Rapat koordinasi dilakukan dengan aturan:<br>- K harus rapat sebelum P dan Pr<br>- S harus rapat setelah P tetapi sebelum I<br>- Pr harus rapat sebelum S<br><br>Urutan rapat yang MUNGKIN adalah...",
+                    options: [
+                        "K - P - Pr - S - I",
+                        "K - Pr - P - S - I",
+                        "P - K - Pr - S - I",
+                        "K - P - S - Pr - I",
+                        "K - Pr - S - P - I"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Tujuh siswa (A, B, C, D, E, F, G) akan dibagi ke dalam 3 kelompok dengan aturan:<br>- Kelompok 1 berisi 3 orang, Kelompok 2 berisi 2 orang, Kelompok 3 berisi 2 orang<br>- A dan B tidak boleh sekelompok<br>- C harus sekelompok dengan D<br>- E harus di Kelompok 1<br>- F tidak boleh di kelompok yang sama dengan G<br><br>Jika A di Kelompok 1, manakah yang PASTI benar?",
+                    options: [
+                        "B di Kelompok 2",
+                        "C dan D di Kelompok 1",
+                        "G di Kelompok 3",
+                        "F di Kelompok 1",
+                        "C dan D tidak di Kelompok 1"
+                    ],
+                    answer: 4
+                },
+                // PENALARAN KUANTITATIF DALAM KONTEKS
+                {
+                    text: "Sebuah studi menunjukkan korelasi positif antara konsumsi es krim dan kasus tenggelam di pantai. Seorang peneliti menyimpulkan bahwa es krim menyebabkan orang tenggelam.<br><br>Kekeliruan penalaran yang dilakukan peneliti adalah...",
+                    options: [
+                        "Mengabaikan variabel perancu (confounding variable)",
+                        "Menggunakan sampel yang tidak representatif",
+                        "Generalisasi yang terlalu cepat",
+                        "Argumentum ad populum",
+                        "Post hoc ergo propter hoc"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Data penjualan toko online menunjukkan:<br>- Januari: 100 unit, pertumbuhan dari bulan sebelumnya: +20%<br>- Februari: pertumbuhan -10% dari Januari<br>- Maret: pertumbuhan +15% dari Februari<br>- April: pertumbuhan -5% dari Maret<br><br>Berapakah penjualan bulan April (dibulatkan)?",
+                    options: ["98 unit", "104 unit", "108 unit", "99 unit", "103 unit"],
+                    answer: 0
+                },
+                {
+                    text: "Dalam sebuah survei, 60% responden mendukung kebijakan A, 45% mendukung kebijakan B, dan 25% mendukung keduanya. Jika dipilih seorang responden secara acak, berapa peluang responden tersebut mendukung setidaknya satu kebijakan?",
+                    options: ["80%", "75%", "85%", "70%", "105%"],
+                    answer: 0
+                },
+                {
+                    text: "Sebuah tangki air berbentuk silinder dengan jari-jari 2 meter dan tinggi 3 meter terisi penuh. Air dialirkan ke tangki berbentuk balok dengan ukuran 4m × 3m × 2m. Berapa persen kapasitas tangki balok yang terisi?<br><br>(Gunakan π ≈ 3,14)",
+                    options: ["Sekitar 157%", "Sekitar 78,5%", "Sekitar 52,3%", "Sekitar 100%", "Sekitar 62,8%"],
+                    answer: 0
+                },
+                {
+                    text: "Perhatikan pola bilangan: 2, 6, 14, 30, 62, ...<br><br>Bilangan selanjutnya adalah...",
+                    options: ["126", "124", "128", "130", "122"],
+                    answer: 0
+                },
+                // PENALARAN VERBAL KOMPLEKS
+                {
+                    text: "Perhatikan pernyataan berikut:<br><br>'Semua mahasiswa yang lulus cum laude mendapat beasiswa. Rina tidak mendapat beasiswa. Oleh karena itu, Rina bukan mahasiswa yang lulus cum laude.'<br><br>Bentuk penalaran di atas disebut...",
+                    options: [
+                        "Modus ponens",
+                        "Modus tollens",
+                        "Silogisme hipotetis",
+                        "Silogisme disjungtif",
+                        "Argumentum ad consequentiam"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Dalam debat tentang pendidikan, seseorang berargumen: 'Kita harus mempertahankan sistem ujian nasional. Jika tidak, pendidikan akan kacau dan lulusan tidak berkualitas. Apakah Anda ingin lulusan yang tidak kompeten?'<br><br>Kekeliruan logika yang terdapat dalam argumen tersebut adalah...",
+                    options: [
+                        "False dilemma dan appeal to fear",
+                        "Ad hominem dan red herring",
+                        "Straw man dan hasty generalization",
+                        "Circular reasoning dan appeal to authority",
+                        "Slippery slope dan bandwagon"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Pernyataan: 'Tidak semua yang berkilau adalah emas.'<br><br>Negasi yang TEPAT dari pernyataan tersebut adalah...",
+                    options: [
+                        "Semua yang berkilau adalah emas.",
+                        "Tidak ada yang berkilau adalah emas.",
+                        "Beberapa yang berkilau adalah emas.",
+                        "Semua yang tidak berkilau bukan emas.",
+                        "Ada yang tidak berkilau adalah emas."
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Perhatikan argumen:<br><br>'Profesor X adalah pakar ekonomi ternama dan beliau mengatakan bahwa investasi cryptocurrency aman. Oleh karena itu, investasi cryptocurrency pasti aman.'<br><br>Kelemahan argumen ini adalah...",
+                    options: [
+                        "Appeal to authority yang tidak relevan karena ekonomi dan cryptocurrency berbeda",
+                        "Hasty generalization dari satu pendapat ahli",
+                        "Ad hominem terhadap pendapat berbeda",
+                        "False cause antara keahlian dan kebenaran",
+                        "Semua kelemahan di atas"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Jika pernyataan 'Beberapa siswa yang rajin tidak lulus' adalah SALAH, maka yang PASTI benar adalah...",
+                    options: [
+                        "Semua siswa yang rajin lulus.",
+                        "Tidak ada siswa yang rajin yang lulus.",
+                        "Beberapa siswa yang rajin lulus.",
+                        "Semua siswa yang lulus adalah rajin.",
+                        "Beberapa siswa yang tidak rajin lulus."
+                    ],
+                    answer: 0
+                },
+                // PENALARAN DIAGRAM & VISUAL
+                {
+                    text: "Dalam diagram Venn dengan tiga himpunan (A, B, C) yang saling beririsan:<br>- n(A) = 50, n(B) = 40, n(C) = 30<br>- n(A∩B) = 15, n(B∩C) = 10, n(A∩C) = 12<br>- n(A∩B∩C) = 5<br>- n(semesta) = 100<br><br>Berapa banyak elemen yang tidak termasuk dalam himpunan manapun?",
+                    options: ["12", "17", "22", "27", "32"],
+                    answer: 0
+                },
+                {
+                    text: "Sebuah kubus dengan sisi 4 cm dicat merah seluruh permukaannya, lalu dipotong menjadi kubus-kubus kecil dengan sisi 1 cm. Berapa banyak kubus kecil yang tidak memiliki sisi yang dicat sama sekali?",
+                    options: ["8", "16", "24", "27", "0"],
+                    answer: 0
+                },
+                {
+                    text: "Perhatikan pola:<br>Baris 1: 1<br>Baris 2: 1, 2, 1<br>Baris 3: 1, 3, 3, 1<br>Baris 4: 1, 4, 6, 4, 1<br>Baris 5: ?<br><br>Jumlah semua bilangan pada baris ke-5 adalah...",
+                    options: ["16", "32", "25", "31", "24"],
+                    answer: 1
+                },
+                {
+                    text: "Sebuah menara pengawas berbentuk limas segiempat beraturan dengan alas 6m × 6m dan tinggi 4m. Sebuah tali ditarik dari salah satu sudut alas ke puncak menara. Panjang tali tersebut adalah...",
+                    options: ["5 meter", "6 meter", "7 meter", "8 meter", "√34 meter"],
+                    answer: 2
+                },
+                {
+                    text: "Dari angka 1, 2, 3, 4, 5, akan dibuat bilangan tiga angka yang berbeda. Berapa banyak bilangan ganjil yang dapat dibentuk?",
+                    options: ["24", "36", "48", "60", "72"],
+                    answer: 1
+                },
+                // PENALARAN KAUSAL
+                {
+                    text: "Sebuah kota menerapkan kebijakan ganjil-genap untuk kendaraan. Data menunjukkan kemacetan turun 30% di bulan pertama. Namun, di bulan kedua kemacetan kembali ke level semula.<br><br>Penjelasan yang paling logis untuk fenomena ini adalah...",
+                    options: [
+                        "Kebijakan tidak efektif sejak awal",
+                        "Adaptasi perilaku: warga membeli kendaraan kedua atau menggunakan jasa transportasi",
+                        "Data bulan pertama tidak akurat",
+                        "Jumlah kendaraan meningkat drastis di bulan kedua",
+                        "Terjadi perbaikan jalan di bulan pertama"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Penelitian menunjukkan bahwa anak-anak yang sarapan memiliki nilai akademik lebih tinggi dibanding yang tidak sarapan. Seorang kepala sekolah kemudian mewajibkan semua siswa sarapan untuk menaikkan nilai akademik.<br><br>Asumsi tersembunyi dalam kebijakan ini adalah...",
+                    options: [
+                        "Sarapan adalah satu-satunya faktor yang memengaruhi nilai akademik",
+                        "Hubungan sarapan dan nilai akademik bersifat kausal, bukan hanya korelasional",
+                        "Semua siswa memiliki akses yang sama terhadap sarapan",
+                        "Nilai akademik adalah indikator utama keberhasilan pendidikan",
+                        "Penelitian tersebut valid dan dapat digeneralisasi"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Dalam suatu eksperimen, tanaman A diberi pupuk organik dan tumbuh 20% lebih cepat dari tanaman B yang tidak diberi pupuk. Peneliti menyimpulkan pupuk organik meningkatkan pertumbuhan.<br><br>Untuk memperkuat kesimpulan ini, informasi tambahan yang paling diperlukan adalah...",
+                    options: [
+                        "Jenis tanaman A dan B harus sama dan kondisi lainnya dikontrol",
+                        "Harga pupuk organik yang digunakan",
+                        "Pendapat ahli tentang pupuk organik",
+                        "Sejarah penggunaan pupuk organik",
+                        "Popularitas pupuk organik di kalangan petani"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Sebuah perusahaan meningkatkan gaji karyawan 15% dan produktivitas naik 10% di bulan berikutnya. CEO menyimpulkan kenaikan gaji menyebabkan peningkatan produktivitas.<br><br>Faktor yang dapat melemahkan kesimpulan ini adalah...",
+                    options: [
+                        "Perusahaan juga memasang AC baru di bulan yang sama",
+                        "Karyawan merasa puas dengan kenaikan gaji",
+                        "Produktivitas diukur dengan standar yang sama",
+                        "Tidak ada karyawan yang resign setelah kenaikan gaji",
+                        "Kenaikan gaji sesuai dengan inflasi"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Data menunjukkan negara dengan konsumsi cokelat per kapita tinggi memiliki lebih banyak peraih Nobel. Kesimpulan: makan cokelat meningkatkan kecerdasan.<br><br>Kritik metodologis yang paling kuat terhadap kesimpulan ini adalah...",
+                    options: [
+                        "Sampel negara terlalu sedikit",
+                        "Ecological fallacy: data agregat negara tidak bisa disimpulkan ke individu",
+                        "Cokelat tidak mengandung nutrisi untuk otak",
+                        "Peraih Nobel tidak mewakili kecerdasan umum",
+                        "Konsumsi cokelat sulit diukur secara akurat"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Premis 1: Jika hujan turun, jalanan basah.<br>Premis 2: Jika jalanan basah, terjadi kecelakaan.<br>Premis 3: Tidak terjadi kecelakaan.<br><br>Kesimpulan yang valid adalah...",
+                    options: [
+                        "Hujan tidak turun",
+                        "Jalanan tidak basah",
+                        "Hujan tidak turun dan jalanan tidak basah",
+                        "Jalanan tidak basah, tetapi hujan mungkin turun",
+                        "Tidak dapat disimpulkan"
+                    ],
+                    answer: 2
+                }
+            ]
+        },
+        // ========== SUBTES 2: PENGETAHUAN & PEMAHAMAN UMUM (20 SOAL) ==========
+        {
+            title: "Pengetahuan & Pemahaman Umum",
+            duration: 15 * 60,
+            questions: [
+                {
+                    text: "Perhatikan kalimat berikut:<br><br>'Implementasi kebijakan tersebut memerlukan <b>____</b> yang komprehensif dari berbagai pemangku kepentingan.'<br><br>Kata yang tepat untuk melengkapi kalimat tersebut adalah...",
+                    options: ["Kolaborasi", "Kolaboratif", "Mengolaborasi", "Dikolaborasikan", "Berkolaborasi"],
+                    answer: 0
+                },
+                {
+                    text: "Hubungan makna antara kata 'meninggal' dan 'wafat' adalah...",
+                    options: [
+                        "Sinonim absolut – maknanya identik dalam semua konteks",
+                        "Sinonim relatif – maknanya mirip tetapi berbeda konotasi/register",
+                        "Antonim – maknanya berlawanan",
+                        "Hiponim – salah satu merupakan bagian dari yang lain",
+                        "Homonim – bentuknya sama tetapi maknanya berbeda"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Kelompok kata yang memiliki hubungan analogi PALING SETARA dengan 'Arsitek : Gedung' adalah...",
+                    options: [
+                        "Seniman : Galeri",
+                        "Komposer : Simfoni",
+                        "Dokter : Rumah Sakit",
+                        "Pilot : Bandara",
+                        "Guru : Kelas"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Dalam kalimat 'Pemerintah menggalakkan diversifikasi pangan untuk mengurangi ketergantungan pada beras,' kata 'diversifikasi' dapat diganti dengan...",
+                    options: [
+                        "Pengurangan",
+                        "Pemusatan",
+                        "Penganekaragaman",
+                        "Penyederhanaan",
+                        "Pengkhususan"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Makna kata 'mengambinghitamkan' dalam kalimat 'Direktur itu mengambinghitamkan bawahannya atas kegagalan proyek' adalah...",
+                    options: [
+                        "Memberikan tanggung jawab yang lebih besar",
+                        "Menjadikan seseorang sebagai sasaran kesalahan yang bukan miliknya",
+                        "Menghukum seseorang dengan adil",
+                        "Memberikan peringatan keras kepada seseorang",
+                        "Mengasingkan seseorang dari kelompok"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Kalimat yang menggunakan kata 'acuh' dengan makna yang BENAR menurut KBBI adalah...",
+                    options: [
+                        "Dia sangat acuh terhadap penderitaan tetangganya.",
+                        "Sikapnya yang acuh membuat ia dijauhi teman-teman.",
+                        "Jangan acuh saja, bantulah orang yang membutuhkan!",
+                        "Keacuhannya terhadap lingkungan patut dicontoh.",
+                        "Masyarakat bersikap acuh tak acuh terhadap sampah plastik."
+                    ],
+                    answer: 3
+                },
+                {
+                    text: "Perhatikan kalimat-kalimat berikut:<br><br>1. Hal tersebut bertolak belakang dengan peraturan yang berlaku.<br>2. Keputusan itu merupakan langkah yang bersifat kompromis.<br>3. Pemerintah berkomitmen untuk mengentaskan kemiskinan.<br>4. Mahasiswa diminta untuk mentaati peraturan kampus.<br><br>Kalimat yang TIDAK baku terdapat pada nomor...",
+                    options: ["1", "2", "3", "4", "Semua baku"],
+                    answer: 3
+                },
+                {
+                    text: "Makna idiom 'mencuci tangan' dalam konteks 'Manajer itu mencuci tangan dari masalah yang terjadi' adalah...",
+                    options: [
+                        "Membersihkan diri dari tuduhan",
+                        "Melepaskan tanggung jawab",
+                        "Menyerahkan masalah kepada orang lain",
+                        "Menghilangkan bukti keterlibatan",
+                        "Memulai sesuatu yang baru"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Kata serapan yang penulisannya BENAR sesuai PUEBI adalah...",
+                    options: [
+                        "Analisa, hipotesa, diagnosa",
+                        "Analisis, hipotesis, diagnosis",
+                        "Analisis, hipotesa, diagnosa",
+                        "Analisa, hipotesis, diagnosis",
+                        "Analisis, hipotesis, diagnosa"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Hubungan makna antara kata 'bunga' (tanaman) dan 'bunga' (bank) adalah...",
+                    options: [
+                        "Polisemi – satu kata dengan makna yang berhubungan",
+                        "Homonimi – dua kata berbeda yang kebetulan sama bentuknya",
+                        "Sinonimi – kata berbeda dengan makna sama",
+                        "Antonimi – kata dengan makna berlawanan",
+                        "Hiponimi – hubungan kelas dan anggota"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Perhatikan paragraf berikut:<br><br>'Energi terbarukan kian menjadi prioritas global. <b>____</b>, banyak negara masih bergantung pada bahan bakar fosil. Indonesia sendiri memiliki potensi besar dalam pengembangan energi surya dan panas bumi.'<br><br>Konjungsi yang tepat untuk mengisi bagian rumpang adalah...",
+                    options: ["Oleh karena itu", "Meskipun demikian", "Dengan demikian", "Selanjutnya", "Bahkan"],
+                    answer: 1
+                },
+                {
+                    text: "Kalimat yang menggunakan partikel '-pun' dengan TEPAT adalah...",
+                    options: [
+                        "Bagaimana pun juga, kita harus berusaha.",
+                        "Siapapun boleh mengikuti kompetisi ini.",
+                        "Meskipun begitu, ia tetap berusaha.",
+                        "Biarpun hujan, pertandingan tetap berlangsung.",
+                        "Adapun hasil penelitiannya sebagai berikut."
+                    ],
+                    answer: 4
+                },
+                {
+                    text: "Perhatikan kalimat: 'Setelah diadakan rapat, maka diputuskan untuk menunda proyek tersebut.'<br><br>Perbaikan yang tepat untuk kalimat tersebut adalah...",
+                    options: [
+                        "Menghilangkan kata 'maka'",
+                        "Menghilangkan kata 'setelah'",
+                        "Mengganti 'diadakan' dengan 'mengadakan'",
+                        "Menambahkan subjek setelah kata 'rapat'",
+                        "Kalimat sudah benar"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Kata 'berkomunikasi' termasuk kata...",
+                    options: [
+                        "Verba transitif",
+                        "Verba intransitif",
+                        "Verba resiprokal",
+                        "Verba refleksif",
+                        "Verba pasif"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Kalimat yang mengandung makna konotatif adalah...",
+                    options: [
+                        "Petani itu menanam padi di sawah.",
+                        "Dia adalah tangan kanan direktur.",
+                        "Ibu membeli buku di toko.",
+                        "Air mengalir dari mata air.",
+                        "Guru menjelaskan materi di kelas."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Perhatikan kalimat: 'Sehubungan akan diadakan rapat penting, Anda diminta hadir.'<br><br>Kalimat tersebut tidak efektif karena...",
+                    options: [
+                        "Penggunaan kata 'sehubungan' yang salah",
+                        "Tidak ada subjek yang jelas",
+                        "Penggunaan kata 'akan' yang tidak tepat",
+                        "Kata 'Anda' tidak sopan dalam kalimat resmi",
+                        "Kalimat tersebut sudah efektif"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Kata yang mengalami perluasan makna adalah...",
+                    options: [
+                        "Sarjana (dulu: orang pandai, sekarang: gelar akademik)",
+                        "Buku (dulu: semua tulisan, sekarang: lembaran berjilid)",
+                        "Berlayar (dulu: pakai layar, sekarang: perjalanan laut)",
+                        "Saudara (dulu: serahim, sekarang: sapaan umum)",
+                        "Pendeta (dulu: ahli agama, sekarang: pemimpin agama Kristen)"
+                    ],
+                    answer: 3
+                },
+                {
+                    text: "Penggunaan tanda baca yang BENAR terdapat pada kalimat...",
+                    options: [
+                        "Ia berkata, \"Saya akan datang.\"",
+                        "Ia berkata \"saya akan datang\".",
+                        "Ia berkata, 'Saya akan datang'.",
+                        "Ia berkata: \"saya akan datang.\"",
+                        "Ia berkata 'Saya akan datang.'"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Kalimat yang menggunakan kata depan dengan BENAR adalah...",
+                    options: [
+                        "Dari hasil rapat tersebut diputuskan untuk menunda proyek.",
+                        "Kepada saudara-saudara yang hadir diucapkan terima kasih.",
+                        "Bagi yang tidak setuju silakan mengacungkan tangan.",
+                        "Di dalam rapat itu dibahas masalah keuangan.",
+                        "Untuk mahasiswa wajib mengikuti ujian."
+                    ],
+                    answer: 3
+                },
+                {
+                    text: "Makna denotatif dari kata 'kursi' dalam kalimat 'Banyak politisi memperebutkan kursi DPR' adalah...",
+                    options: [
+                        "Kedudukan atau jabatan",
+                        "Tempat duduk yang memiliki sandaran",
+                        "Kekuasaan politik",
+                        "Representasi rakyat",
+                        "Tidak ada makna denotatif dalam kalimat tersebut"
+                    ],
+                    answer: 1
+                }
+            ]
+        },
+        // ========== SUBTES 3: PEMAHAMAN BACAAN & MENULIS (20 SOAL) ==========
+        {
+            title: "Pemahaman Bacaan & Menulis",
+            duration: 25 * 60,
+            questions: [
+                {
+                    text: "Bacalah teks berikut dengan cermat!<br><br><i>Fenomena 'brain drain' atau migrasi tenaga ahli ke luar negeri menjadi tantangan serius bagi negara berkembang. Data menunjukkan bahwa 87% mahasiswa Indonesia yang belajar di luar negeri tidak kembali setelah lulus. Ironisnya, pemerintah telah menginvestasikan miliaran rupiah untuk beasiswa mereka. Para ahli berpendapat bahwa faktor utama adalah ketimpangan fasilitas penelitian dan remunerasi antara Indonesia dan negara maju.</i><br><br>Simpulan yang paling tepat berdasarkan teks tersebut adalah...",
+                    options: [
+                        "Pemerintah harus menghentikan program beasiswa luar negeri.",
+                        "Brain drain disebabkan oleh materialisme tenaga ahli Indonesia.",
+                        "Investasi pemerintah dalam beasiswa tidak efektif tanpa perbaikan ekosistem dalam negeri.",
+                        "Negara maju sengaja 'mencuri' tenaga ahli dari negara berkembang.",
+                        "Brain drain adalah fenomena alamiah yang tidak dapat dicegah."
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Masih berdasarkan teks tentang brain drain di atas, manakah yang merupakan ASUMSI yang mendasari argumen para ahli?",
+                    options: [
+                        "Semua mahasiswa penerima beasiswa berkewajiban kembali ke Indonesia.",
+                        "Fasilitas penelitian dan remunerasi adalah faktor utama yang memengaruhi keputusan untuk menetap.",
+                        "Indonesia tidak mampu menyediakan fasilitas setara negara maju.",
+                        "Para tenaga ahli tidak patriotik terhadap negaranya.",
+                        "Program beasiswa selalu menghasilkan brain drain."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Kecerdasan buatan (AI) generatif telah mengubah lanskap industri kreatif. Di satu sisi, AI mampu menghasilkan konten dengan kecepatan dan efisiensi yang tidak tertandingi manusia. Sebuah AI dapat menulis artikel, melukis, bahkan mengomposisi musik dalam hitungan menit. Namun, muncul pertanyaan fundamental: dapatkah kreasi AI disebut 'seni'? Seni tradisional lahir dari pengalaman hidup, emosi, dan perspektif unik seniman—sesuatu yang (setidaknya saat ini) tidak dimiliki AI. Kritikus berpendapat bahwa tanpa kesadaran dan intensionalitas, output AI hanyalah 'simulacrum' seni, bukan seni itu sendiri.</i><br><br>Sikap penulis terhadap AI generatif dalam konteks seni adalah...",
+                    options: [
+                        "Sepenuhnya mendukung AI sebagai bentuk baru seni",
+                        "Menolak keras AI dalam industri kreatif",
+                        "Netral dan hanya menyajikan fakta",
+                        "Skeptis dan cenderung mempertanyakan status artistik output AI",
+                        "Antusias terhadap potensi komersial AI"
+                    ],
+                    answer: 3
+                },
+                {
+                    text: "Penggunaan kata 'simulacrum' dalam teks tentang AI generatif di atas bermakna...",
+                    options: [
+                        "Tiruan atau representasi yang tidak memiliki esensi aslinya",
+                        "Versi yang lebih baik dari aslinya",
+                        "Reproduksi yang identik dengan aslinya",
+                        "Interpretasi kreatif dari sebuah konsep",
+                        "Inovasi dalam bidang seni"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Kalimat yang PALING EFEKTIF untuk mengawali paragraf tanggapan terhadap isu brain drain adalah...",
+                    options: [
+                        "Menurut saya yang merupakan penulis artikel ini, brain drain adalah masalah yang sangat-sangat serius sekali.",
+                        "Brain drain merupakan fenomena kompleks yang memerlukan pendekatan multidimensi untuk mengatasinya.",
+                        "Pada dasarnya menurut hemat saya pribadi, bahwa persoalan brain drain memang harus ditangani.",
+                        "Seperti yang kita ketahui bersama, brain drain adalah perpindahan tenaga ahli ke luar negeri.",
+                        "Saya ingin membahas tentang brain drain yang sedang marak terjadi akhir-akhir ini."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Perhatikan paragraf berikut:<br><br><i>[1] Literasi digital menjadi keterampilan esensial di era informasi. [2] Kemampuan ini mencakup tidak hanya penggunaan teknologi, tetapi juga evaluasi kritis terhadap informasi daring. [3] Banyak orang tua yang tidak memahami media sosial. [4] Tanpa literasi digital yang memadai, seseorang rentan menjadi korban disinformasi dan penipuan daring.</i><br><br>Kalimat yang TIDAK KOHEREN dengan ide pokok paragraf adalah...",
+                    options: ["Kalimat [1]", "Kalimat [2]", "Kalimat [3]", "Kalimat [4]", "Semua kalimat koheren"],
+                    answer: 2
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Pemerintah kota berencana membangun jalan tol yang akan membelah kawasan hutan kota seluas 50 hektar. Pendukung proyek berargumen bahwa jalan tol akan mengurangi kemacetan hingga 40% dan mendorong pertumbuhan ekonomi regional. Sementara itu, kelompok lingkungan menentang keras rencana ini, menyatakan bahwa hutan kota tersebut adalah 'paru-paru' kota yang menyerap 30% polusi udara dan menjadi habitat bagi 127 spesies satwa.</i><br><br>Informasi tambahan yang paling diperlukan untuk mengevaluasi kedua argumen adalah...",
+                    options: [
+                        "Pendapat warga sekitar tentang pembangunan jalan tol",
+                        "Analisis apakah ada alternatif rute yang tidak merusak hutan",
+                        "Sejarah pembangunan jalan tol di Indonesia",
+                        "Profil pejabat yang menyetujui proyek tersebut",
+                        "Biaya total pembangunan jalan tol"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Penggunaan huruf kapital yang BENAR sesuai PUEBI terdapat pada kalimat...",
+                    options: [
+                        "Dia adalah lulusan Universitas Indonesia jurusan Kedokteran.",
+                        "Presiden akan menghadiri Konferensi Tingkat Tinggi ASEAN.",
+                        "Setiap Hari Senin, kami mengadakan rapat rutin.",
+                        "Ayah bekerja sebagai Pegawai Negeri Sipil di Kementerian.",
+                        "Kami berlibur ke pulau Bali pada musim panas."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Kalimat yang menggunakan ragam bahasa baku dan efektif untuk surat resmi adalah...",
+                    options: [
+                        "Dengan hormat, bersama ini kami ingin menyampaikan bahwa...",
+                        "Dengan ini diberitahukan bahwasanya permohonan Saudara...",
+                        "Bersama surat ini kami sampaikan bahwa...",
+                        "Mohon kiranya dapat dimaklumi bahwa permohonan...",
+                        "Kami mengharapkan agar Bapak/Ibu dapat menghadiri..."
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Perhatikan kalimat-kalimat berikut:<br><br>[P] Kesimpulannya, investasi di bidang pendidikan memberikan return tertinggi bagi pembangunan nasional.<br>[Q] Studi Bank Dunia menunjukkan bahwa setiap 1 tahun tambahan pendidikan meningkatkan pendapatan individu sebesar 10%.<br>[R] Mengapa pemerintah harus memprioritaskan anggaran pendidikan?<br>[S] Selain itu, pendidikan juga berkorelasi positif dengan indeks kesehatan dan partisipasi demokrasi.<br><br>Urutan kalimat yang membentuk paragraf yang KOHEREN adalah...",
+                    options: ["R - Q - S - P", "P - Q - R - S", "Q - S - R - P", "R - S - Q - P", "Q - R - S - P"],
+                    answer: 0
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Kebijakan work from home (WFH) yang awalnya diterapkan karena pandemi kini menjadi pilihan permanen di banyak perusahaan. Survei menunjukkan 78% karyawan menginginkan fleksibilitas kerja hybrid. Namun, beberapa CEO perusahaan teknologi besar mulai mewajibkan karyawan kembali ke kantor, dengan alasan kolaborasi tatap muka meningkatkan inovasi dan budaya perusahaan.</i><br><br>Pernyataan yang merupakan OPINI dalam teks tersebut adalah...",
+                    options: [
+                        "78% karyawan menginginkan fleksibilitas kerja hybrid.",
+                        "Kebijakan WFH kini menjadi pilihan permanen di banyak perusahaan.",
+                        "Kolaborasi tatap muka meningkatkan inovasi dan budaya perusahaan.",
+                        "Beberapa CEO mewajibkan karyawan kembali ke kantor.",
+                        "WFH awalnya diterapkan karena pandemi."
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Penulisan unsur serapan yang BENAR sesuai PUEBI adalah...",
+                    options: [
+                        "Analisa data menunjukkan trend positif dalam kuartal ini.",
+                        "Analisis data menunjukkan tren positif dalam kuartal ini.",
+                        "Analisis data menunjukan trend positif di quartal ini.",
+                        "Analisa data menunjukan tren positif dalam kwartal ini.",
+                        "Analysis data menunjukkan trend positif pada kuartal ini."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Paragraf argumentasi yang baik memiliki struktur...",
+                    options: [
+                        "Deskripsi - Orientasi - Komplikasi - Resolusi",
+                        "Tesis - Argumen - Penegasan ulang",
+                        "Orientasi - Peristiwa - Reorientasi",
+                        "Pernyataan umum - Aspek - Kesimpulan",
+                        "Abstraksi - Orientasi - Krisis - Reaksi - Koda"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Kalimat berikut yang TIDAK mengandung kesalahan penggunaan kata adalah...",
+                    options: [
+                        "Saya merasa minder karena tidak bisa berbahasa Inggris.",
+                        "Produk ini dijual dengan harga yang terjangkau.",
+                        "Hanya sedikit saja peserta yang datang di acara itu.",
+                        "Perusahaan itu dikenakan sangsi karena melanggar aturan.",
+                        "Kebijakan tersebut bisa mempengaruhi stabilitas ekonomi."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Para astronom telah lama berasumsi bahwa air di Bumi berasal dari komet yang menghantam planet kita miliaran tahun lalu. Namun, penelitian terbaru menggunakan spektroskopi isotop menunjukkan bahwa komposisi air pada komet berbeda signifikan dengan air di lautan Bumi. Temuan ini membuka kemungkinan bahwa sumber air Bumi adalah asteroid dari sabuk asteroid, yang memiliki rasio deuterium-hidrogen lebih mirip dengan air Bumi.</i><br><br>Fungsi kalimat kedua dalam teks tersebut adalah...",
+                    options: [
+                        "Menguatkan asumsi yang disebutkan di kalimat pertama",
+                        "Memberikan bukti yang menentang asumsi di kalimat pertama",
+                        "Menjelaskan definisi spektroskopi isotop",
+                        "Menyimpulkan argumen yang dibangun sebelumnya",
+                        "Memberikan contoh konkret dari asumsi pertama"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Kata 'yang' dalam kalimat berikut berfungsi sebagai penghubung yang tepat, KECUALI...",
+                    options: [
+                        "Buku yang saya beli kemarin sangat menarik.",
+                        "Siswa yang rajin belajar pasti berhasil.",
+                        "Yang penting adalah kita harus jujur.",
+                        "Saya yang akan bertanggung jawab atas hal ini.",
+                        "Semua yang hadir diminta untuk mengisi daftar hadir."
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Perhatikan kalimat berikut: 'Buku-buku dari perpustakaan harus dikembalikan oleh para siswa paling lambat hari Jumat.'<br><br>Kalimat aktif yang tepat dari kalimat tersebut adalah...",
+                    options: [
+                        "Para siswa mengembalikan buku-buku dari perpustakaan paling lambat hari Jumat.",
+                        "Para siswa harus mengembalikan buku-buku dari perpustakaan paling lambat hari Jumat.",
+                        "Buku-buku perpustakaan para siswa kembalikan paling lambat hari Jumat.",
+                        "Paling lambat hari Jumat para siswa mengembalikan buku-buku perpustakaan.",
+                        "Harus para siswa mengembalikan buku-buku perpustakaan paling lambat Jumat."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Penggunaan tanda koma (,) yang BENAR sesuai PUEBI terdapat pada kalimat...",
+                    options: [
+                        "Saya membeli buku, pensil, dan tas, di toko itu.",
+                        "Karena hujan deras, pertandingan ditunda.",
+                        "Ia adalah, mahasiswa yang pandai dan rajin.",
+                        "Menurut informasi yang kami terima, bahwa proyek akan dimulai besok.",
+                        "Jakarta, yang merupakan ibukota, memiliki penduduk terbanyak."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Kalimat yang menggunakan konjungsi subordinatif dengan BENAR adalah...",
+                    options: [
+                        "Dia tidak datang sehingga dia sakit.",
+                        "Walaupun hujan deras, tetapi ia tetap berangkat.",
+                        "Karena ia rajin, ia mendapat nilai bagus.",
+                        "Meskipun dia miskin, namun dia dermawan.",
+                        "Supaya kamu tidak terlambat, sehingga kamu harus berangkat pagi."
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Fenomena 'quiet quitting'—di mana karyawan hanya bekerja sesuai deskripsi pekerjaan tanpa usaha ekstra—menjadi tren global pasca-pandemi. Survei Gallup menunjukkan bahwa 'quiet quitters' mencakup setidaknya 50% dari angkatan kerja AS. Sebagian pihak melihat ini sebagai bentuk protes diam terhadap budaya kerja berlebihan, sementara yang lain menganggapnya sebagai penurunan etos kerja generasi muda.</i><br><br>Judul yang paling tepat untuk teks tersebut adalah...",
+                    options: [
+                        "Generasi Muda dan Etos Kerja yang Menurun",
+                        "Survei Gallup tentang Pekerja Amerika",
+                        "Quiet Quitting: Fenomena Kerja Minimalis yang Memicu Perdebatan",
+                        "Dampak Pandemi terhadap Produktivitas Global",
+                        "Protes Diam Karyawan terhadap Perusahaan"
+                    ],
+                    answer: 2
+                }
+            ]
+        },
+        // ========== SUBTES 4: PENGETAHUAN KUANTITATIF (20 SOAL) ==========
+        {
+            title: "Pengetahuan Kuantitatif",
+            duration: 20 * 60,
+            questions: [
+                {
+                    text: "Jika operasi ⊕ didefinisikan sebagai a ⊕ b = (a + b)² - (a - b)², maka nilai dari 5 ⊕ 3 adalah...",
+                    options: ["60", "64", "32", "56", "48"],
+                    answer: 0
+                },
+                {
+                    text: "Diketahui barisan geometri dengan suku pertama a dan rasio r. Jika jumlah suku ketiga dan kelima adalah 90, sedangkan jumlah suku kedua dan keempat adalah 30, maka nilai r adalah...",
+                    options: ["2", "3", "√3", "2√3", "3√2"],
+                    answer: 1
+                },
+                {
+                    text: "Dalam sebuah kotak terdapat 8 bola merah, 6 bola biru, dan 4 bola hijau. Jika diambil 3 bola sekaligus secara acak, peluang terambil tepat 2 bola merah adalah...",
+                    options: ["28/102", "84/272", "140/408", "35/102", "56/136"],
+                    answer: 3
+                },
+                {
+                    text: "Perhatikan pola bilangan berikut:<br>1, 1, 2, 3, 5, 8, 13, 21, ...<br><br>Suku ke-12 dari barisan tersebut adalah...",
+                    options: ["89", "144", "233", "377", "55"],
+                    answer: 1
+                },
+                {
+                    text: "Sebuah proyek dapat diselesaikan oleh 8 pekerja dalam 15 hari. Setelah bekerja 5 hari, ditambahkan 4 pekerja lagi dengan kemampuan yang sama. Berapa hari lagi proyek tersebut dapat diselesaikan?",
+                    options: ["6 hari", "7 hari", "8 hari", "6⅔ hari", "7½ hari"],
+                    answer: 3
+                },
+                {
+                    text: "Diketahui sistem persamaan linear:<br>2x + 3y - z = 7<br>x - y + 2z = 3<br>3x + y + z = 10<br><br>Nilai dari x + y + z adalah...",
+                    options: ["4", "5", "6", "7", "8"],
+                    answer: 2
+                },
+                {
+                    text: "Sebuah tangki berbentuk kerucut terbalik dengan jari-jari permukaan 4 m dan tinggi 6 m. Jika tangki diisi air sampai ketinggian 3 m dari dasar, maka volume air dalam tangki adalah... (π = 3,14)",
+                    options: ["12,56 m³", "25,12 m³", "6,28 m³", "9,42 m³", "18,84 m³"],
+                    answer: 2
+                },
+                {
+                    text: "Dalam suatu ujian, nilai rata-rata 40 siswa adalah 65. Jika nilai seorang siswa yang sebenarnya 45 salah dicatat sebagai 75, maka nilai rata-rata yang benar adalah...",
+                    options: ["64,25", "65,75", "64,50", "65,25", "64,75"],
+                    answer: 0
+                },
+                {
+                    text: "Fungsi f(x) = ax² + bx + c memiliki nilai maksimum 4 di x = 1, dan f(0) = 3. Nilai f(3) adalah...",
+                    options: ["-1", "0", "1", "-3", "-5"],
+                    answer: 3
+                },
+                {
+                    text: "Dua buah dadu dilempar bersamaan. Peluang jumlah mata dadu yang muncul lebih dari 9 adalah...",
+                    options: ["1/6", "5/36", "1/9", "1/4", "7/36"],
+                    answer: 0
+                },
+                {
+                    text: "Dari 10 orang (6 pria dan 4 wanita) akan dipilih 4 orang untuk membentuk tim. Jika tim harus memiliki minimal 2 wanita, maka banyaknya cara pembentukan tim adalah...",
+                    options: ["115", "120", "85", "90", "105"],
+                    answer: 0
+                },
+                {
+                    text: "Sebuah mobil menempuh perjalanan A ke B dengan kecepatan 60 km/jam dan kembali dari B ke A dengan kecepatan 40 km/jam. Kecepatan rata-rata untuk perjalanan pulang-pergi adalah...",
+                    options: ["48 km/jam", "50 km/jam", "52 km/jam", "45 km/jam", "55 km/jam"],
+                    answer: 0
+                },
+                {
+                    text: "Jika log₂ 3 = p, maka log₁₂ 27 dapat dinyatakan sebagai...",
+                    options: ["3p/(2+p)", "3p/(1+p)", "p/(2+p)", "3/(2p+1)", "3p/(2p+1)"],
+                    answer: 0
+                },
+                {
+                    text: "Sebuah segitiga memiliki sisi-sisi 13 cm, 14 cm, dan 15 cm. Luas segitiga tersebut adalah...",
+                    options: ["84 cm²", "78 cm²", "72 cm²", "90 cm²", "96 cm²"],
+                    answer: 0
+                },
+                {
+                    text: "Diketahui matriks A = [2, 3; 1, 2] dan B = [4, -3; -1, 2]. Nilai dari det(A × B) adalah...",
+                    options: ["5", "1", "6", "4", "3"],
+                    answer: 0
+                },
+                {
+                    text: "Akar-akar persamaan x² - 5x + 3 = 0 adalah p dan q. Nilai dari p³ + q³ adalah...",
+                    options: ["80", "90", "100", "110", "70"],
+                    answer: 1
+                },
+                {
+                    text: "Seorang pedagang menjual barang dengan harga Rp120.000 dan mendapat untung 20% dari harga jual. Persentase keuntungan dari harga beli adalah...",
+                    options: ["25%", "20%", "30%", "24%", "22%"],
+                    answer: 0
+                },
+                {
+                    text: "Dalam sebuah lingkaran dengan jari-jari 10 cm, terdapat dua tali busur sejajar yang berjarak 14 cm. Jika salah satu tali busur berjarak 6 cm dari pusat, maka panjang tali busur yang lain adalah...",
+                    options: ["12 cm", "16 cm", "8 cm", "14 cm", "18 cm"],
+                    answer: 1
+                },
+                {
+                    text: "Jumlah n suku pertama deret aritmetika adalah Sₙ = 3n² + 2n. Suku ke-10 dari deret tersebut adalah...",
+                    options: ["59", "57", "61", "55", "63"],
+                    answer: 0
+                },
+                {
+                    text: "Sebuah dadu dan sebuah koin dilempar bersamaan. Peluang muncul mata dadu prima dan gambar pada koin adalah...",
+                    options: ["1/4", "1/3", "1/2", "3/4", "1/6"],
+                    answer: 0
+                }
+            ]
+        },
+        // ========== SUBTES 5: LITERASI BAHASA INDONESIA (30 SOAL) ==========
+        {
+            title: "Literasi Bahasa Indonesia",
+            duration: 45 * 60,
+            questions: [
+                {
+                    text: "Bacalah teks berikut dengan cermat!<br><br><i>Perubahan iklim bukan lagi sekadar wacana ilmiah, melainkan realitas yang berdampak nyata pada kehidupan sehari-hari. Kenaikan suhu global rata-rata 1,1°C sejak era pra-industri telah memicu berbagai anomali cuaca ekstrem: banjir bandang di Eropa, gelombang panas mematikan di Kanada, hingga kekeringan berkepanjangan di Afrika. Para ilmuwan memperingatkan bahwa jika emisi gas rumah kaca tidak dikurangi secara signifikan, kenaikan suhu bisa mencapai 2,7°C pada akhir abad ini—ambang batas yang akan memicu konsekuensi katastrofik bagi peradaban manusia.</i><br><br>Gagasan utama paragraf tersebut adalah...",
+                    options: [
+                        "Anomali cuaca ekstrem terjadi di berbagai belahan dunia.",
+                        "Perubahan iklim merupakan ancaman nyata yang memerlukan respons segera.",
+                        "Kenaikan suhu global telah mencapai 1,1°C sejak era pra-industri.",
+                        "Para ilmuwan gagal mencegah perubahan iklim.",
+                        "Emisi gas rumah kaca akan menyebabkan kepunahan manusia."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Berdasarkan teks tentang perubahan iklim di atas, kata 'katastrofik' memiliki makna yang paling dekat dengan...",
+                    options: [
+                        "Bertahap dan sistematis",
+                        "Bencana besar dan menghancurkan",
+                        "Tidak terduga dan spontan",
+                        "Dapat dicegah dan diatasi",
+                        "Bersifat lokal dan terbatas"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Berdasarkan teks di atas, manakah inferensi yang PALING VALID?",
+                    options: [
+                        "Eropa, Kanada, dan Afrika adalah satu-satunya wilayah yang terdampak perubahan iklim.",
+                        "Peradaban manusia akan punah jika suhu naik 2,7°C.",
+                        "Pengurangan emisi gas rumah kaca adalah kunci untuk mencegah dampak terburuk.",
+                        "Era pra-industri adalah masa paling ideal bagi kehidupan manusia.",
+                        "Anomali cuaca ekstrem hanya terjadi di negara-negara maju."
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Kolonialisme digital adalah konsep yang menggambarkan dominasi perusahaan teknologi raksasa dari negara maju terhadap ekosistem digital negara berkembang. Platform seperti Google, Facebook, dan Amazon mengumpulkan data masif dari pengguna Indonesia, mengolahnya di server luar negeri, dan menjualnya kepada pengiklan—tanpa memberikan kontribusi pajak yang signifikan. Ironisnya, startup lokal yang berusaha bersaing justru terbentur regulasi domestik yang lebih ketat. Kritikus menyamakan situasi ini dengan eksploitasi sumber daya alam era kolonial: data adalah 'minyak baru', dan Indonesia kembali menjadi objek eksploitasi.</i><br><br>Pola pengembangan paragraf tersebut adalah...",
+                    options: [
+                        "Definisi - contoh - analogi",
+                        "Kronologis - sebab akibat",
+                        "Umum - khusus - umum",
+                        "Perbandingan - kontras",
+                        "Proses - hasil"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Berdasarkan teks tentang kolonialisme digital, manakah pernyataan yang merupakan FAKTA, bukan opini?",
+                    options: [
+                        "Kolonialisme digital adalah konsep yang menggambarkan dominasi perusahaan teknologi.",
+                        "Data adalah 'minyak baru'.",
+                        "Indonesia kembali menjadi objek eksploitasi.",
+                        "Platform seperti Google mengumpulkan data dari pengguna Indonesia.",
+                        "Situasi ini ironis."
+                    ],
+                    answer: 3
+                },
+                {
+                    text: "Kritik implisit yang terkandung dalam teks kolonialisme digital adalah...",
+                    options: [
+                        "Pemerintah tidak mampu membangun infrastruktur teknologi.",
+                        "Regulasi domestik seharusnya lebih ketat untuk semua perusahaan.",
+                        "Terjadi ketidakadilan regulasi antara perusahaan asing dan lokal.",
+                        "Startup lokal tidak kompeten untuk bersaing.",
+                        "Masyarakat Indonesia terlalu bergantung pada media sosial."
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Fenomena 'hustle culture' atau budaya kerja tanpa henti kini dipertanyakan efektivitasnya. [1] Studi Stanford menunjukkan bahwa produktivitas menurun drastis setelah bekerja lebih dari 50 jam per minggu. [2] Paradoksnya, banyak perusahaan yang justru meromantisasi lembur sebagai indikator dedikasi. [3] Di Jepang, bahkan ada istilah 'karoshi'—kematian akibat kerja berlebihan—yang menyebabkan lebih dari 2.000 kasus per tahun. [4] Reformasi budaya kerja memerlukan perubahan paradigma dari 'jumlah jam kerja' ke 'kualitas output'.</i><br><br>Kalimat yang berfungsi sebagai BUKTI PENDUKUNG terkuat dalam teks tersebut adalah...",
+                    options: ["Kalimat [1] dan [2]", "Kalimat [1] dan [3]", "Kalimat [2] dan [3]", "Kalimat [3] dan [4]", "Kalimat [2] dan [4]"],
+                    answer: 1
+                },
+                {
+                    text: "Berdasarkan teks tentang hustle culture, hubungan kalimat [2] dengan kalimat sebelumnya adalah...",
+                    options: [
+                        "Penguatan argumen sebelumnya",
+                        "Kontradiksi atau pertentangan",
+                        "Penjelasan sebab-akibat",
+                        "Perbandingan paralel",
+                        "Kesimpulan dari premis"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Kebakaran hutan di Kalimantan bukan sekadar bencana alam, melainkan 'bencana tahunan terencana'. Pembukaan lahan dengan cara membakar tetap menjadi metode termurah dan tercepat bagi korporasi perkebunan, meski ilegal. Penegakan hukum yang lemah—diduga akibat kolusi dengan pejabat lokal—membuat pelaku pembakaran jarang dijerat. Sementara itu, masyarakat adat yang telah mengelola hutan secara berkelanjutan selama berabad-abad justru sering dikriminalisasi ketika mempertahankan wilayah adatnya.</i><br><br>Sikap penulis terhadap isu dalam teks adalah...",
+                    options: [
+                        "Netral dan hanya menyajikan data",
+                        "Mendukung pembukaan lahan oleh korporasi",
+                        "Kritis terhadap sistem penegakan hukum dan ketidakadilan",
+                        "Pesimis dan menyerah terhadap masalah",
+                        "Optimis bahwa masalah akan terselesaikan"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Berdasarkan teks tentang kebakaran hutan, frasa 'bencana tahunan terencana' menggunakan gaya bahasa...",
+                    options: [
+                        "Hiperbola untuk melebih-lebihkan dampak",
+                        "Oksimoron untuk menunjukkan kontradiksi",
+                        "Sarkasme untuk menyindir ketidakpedulian",
+                        "Eufemisme untuk memperhalus fakta",
+                        "Personifikasi untuk menghidupkan objek mati"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Algoritma media sosial dirancang untuk memaksimalkan 'engagement', bukan untuk memberikan informasi yang akurat atau bermanfaat. Konten yang memancing emosi—kemarahan, ketakutan, kegembiraan ekstrem—mendapat prioritas karena menghasilkan lebih banyak klik dan waktu tonton. Akibatnya, informasi yang tenang, bernuansa, dan faktual cenderung 'tenggelam', sementara hoaks dan konten provokatif menyebar viral. Para kritikus menyebut ini sebagai 'ekonomi perhatian' yang mengeksploitasi psikologi manusia demi keuntungan platform.</i><br><br>Kesimpulan yang PALING TEPAT dari teks tersebut adalah...",
+                    options: [
+                        "Media sosial harus ditutup karena menyebarkan hoaks.",
+                        "Algoritma media sosial secara struktural mendorong penyebaran konten yang tidak berkualitas.",
+                        "Pengguna media sosial tidak cerdas dalam memilih informasi.",
+                        "Semua informasi di media sosial adalah hoaks.",
+                        "Keuntungan platform lebih penting daripada kebenaran."
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Kata 'tenang, bernuansa, dan faktual' dalam teks tentang algoritma media sosial berfungsi sebagai...",
+                    options: [
+                        "Kontras terhadap karakteristik konten viral",
+                        "Definisi dari informasi yang berkualitas",
+                        "Kritik terhadap jurnalisme konvensional",
+                        "Contoh konten yang dihasilkan algoritma",
+                        "Saran untuk pembuat konten media sosial"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Krisis kesehatan mental di kalangan generasi muda semakin mengkhawatirkan. Survei UNICEF menunjukkan 1 dari 7 remaja Indonesia mengalami gangguan mental. Tekanan akademik, perundungan digital, serta ekspektasi sosial yang tidak realistis disebut sebagai faktor utama. Sayangnya, stigma terhadap kesehatan mental masih kuat di masyarakat, membuat banyak remaja enggan mencari pertolongan profesional. Seorang psikolog menyatakan bahwa 'menormalkan percakapan tentang kesehatan mental adalah langkah pertama yang krusial.'</i><br><br>Fungsi kutipan langsung di akhir teks adalah...",
+                    options: [
+                        "Memberikan data statistik yang memperkuat argumen",
+                        "Menunjukkan penulis tidak memiliki opini sendiri",
+                        "Memberikan otoritas dan solusi dari perspektif ahli",
+                        "Mengalihkan tanggung jawab kepada pihak lain",
+                        "Menutup teks dengan pernyataan kontroversial"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Berdasarkan teks tentang kesehatan mental, manakah yang merupakan hubungan SEBAB-AKIBAT yang disebutkan?",
+                    options: [
+                        "Survei UNICEF → gangguan mental meningkat",
+                        "Stigma terhadap kesehatan mental → remaja enggan mencari pertolongan",
+                        "Perundungan digital → UNICEF melakukan survei",
+                        "Psikolog menyatakan → stigma berkurang",
+                        "Ekspektasi sosial → stigma meningkat"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Kendaraan listrik (EV) digadang-gadang sebagai solusi polusi perkotaan. Namun, para kritikus mengingatkan bahwa 'kebersihan' EV bergantung pada sumber energi listriknya. Di Indonesia, di mana 60% listrik masih berasal dari batu bara, emisi karbon hanya berpindah dari knalpot ke cerobong pembangkit listrik. Selain itu, baterai lithium yang menjadi jantung EV memerlukan penambangan yang merusak lingkungan dan mengeksploitasi pekerja di negara berkembang seperti Kongo.</i><br><br>Argumen dalam teks dapat dikategorikan sebagai...",
+                    options: [
+                        "Dukungan penuh terhadap adopsi kendaraan listrik",
+                        "Penolakan total terhadap teknologi kendaraan listrik",
+                        "Kritik yang mendorong evaluasi lebih komprehensif terhadap manfaat EV",
+                        "Promosi untuk kembali menggunakan kendaraan konvensional",
+                        "Netral tanpa sikap terhadap isu"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Frasa 'emisi karbon hanya berpindah dari knalpot ke cerobong' dalam teks EV menunjukkan...",
+                    options: [
+                        "Kendaraan listrik sepenuhnya menghilangkan emisi karbon",
+                        "Masalah emisi tidak terselesaikan, hanya bergeser lokasinya",
+                        "Cerobong pembangkit listrik lebih berbahaya daripada knalpot",
+                        "Indonesia berhasil mengurangi polusi perkotaan",
+                        "Batu bara adalah sumber energi terbaik untuk EV"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Gig economy—sistem kerja berbasis proyek lepas melalui platform digital—menjanjikan fleksibilitas bagi pekerja. Driver ojek online dapat mengatur jam kerjanya sendiri; freelancer dapat bekerja dari mana saja. Namun, di balik fleksibilitas ini tersembunyi kerentanan: tidak ada jaminan penghasilan tetap, tidak ada asuransi kesehatan dari pemberi kerja, dan tidak ada pesangon jika 'diputus mitra'. Para pekerja gig secara de facto adalah karyawan, tetapi secara hukum dianggap sebagai mitra independen—sebuah celah yang menguntungkan platform.</i><br><br>Teks di atas menggunakan strategi argumentasi...",
+                    options: [
+                        "Hanya menyajikan sisi positif gig economy",
+                        "Hanya menyajikan sisi negatif gig economy",
+                        "Menyandingkan sisi positif dan negatif untuk menunjukkan ketimpangan",
+                        "Membandingkan gig economy dengan sistem kerja konvensional",
+                        "Menggunakan data statistik untuk membuktikan argumen"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Berdasarkan teks tentang gig economy, kritik utama yang disampaikan adalah...",
+                    options: [
+                        "Fleksibilitas kerja tidak cocok untuk semua orang",
+                        "Platform digital mengeksploitasi ketidakjelasan status hukum pekerja",
+                        "Driver ojek online tidak kompeten dalam mengatur waktu",
+                        "Asuransi kesehatan tidak penting bagi pekerja muda",
+                        "Pesangon adalah konsep yang sudah usang"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Pendidikan STEM (Science, Technology, Engineering, Mathematics) kerap diagungkan sebagai kunci daya saing bangsa di era industri 4.0. Kurikulum beralih fokus ke coding, robotika, dan data science. Di sisi lain, humaniora—filsafat, sejarah, seni, sastra—dianggap 'tidak praktis' dan lulusannya sulit mendapat pekerjaan. Namun, ironi muncul ketika teknologi yang diciptakan STEM menimbulkan dilema etika: AI yang bias, media sosial yang memecah belah, privasi digital yang terancam. Siapa yang akan menjawab pertanyaan etis ini jika bukan lulusan humaniora?</i><br><br>Sikap penulis terhadap dikotomi STEM-humaniora adalah...",
+                    options: [
+                        "Mendukung sepenuhnya prioritas pendidikan STEM",
+                        "Menolak sepenuhnya pendidikan STEM",
+                        "Mengadvokasi keseimbangan dan integrasi kedua bidang",
+                        "Netral dan tidak memiliki pendapat",
+                        "Meremehkan kemampuan lulusan STEM"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Pertanyaan retoris 'Siapa yang akan menjawab pertanyaan etis ini jika bukan lulusan humaniora?' berfungsi untuk...",
+                    options: [
+                        "Meminta pembaca memberikan jawaban konkret",
+                        "Menunjukkan kebingungan penulis terhadap isu",
+                        "Menekankan argumen bahwa humaniora tetap relevan dan diperlukan",
+                        "Menyalahkan lulusan STEM atas masalah teknologi",
+                        "Mengakhiri teks tanpa kesimpulan"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Fenomena 'gentrification' atau gentrifikasi mengubah wajah kampung-kampung kota di Jakarta. Kawasan yang dulu dihuni warga berpenghasilan rendah bertransformasi menjadi area 'hip' dengan kafe-kafe artisan dan galeri seni. Nilai properti melonjak, pajak bumi bangunan naik, dan perlahan warga asli terusir karena tidak mampu lagi bertahan secara ekonomi. Yang tersisa adalah bangunan-bangunan tua yang direnovasi dengan estetika 'vernakular modern'—sebuah apropriasi visual tanpa substansi komunitas aslinya.</i><br><br>Konotasi kata 'terusir' dalam teks tersebut adalah...",
+                    options: [
+                        "Positif, karena warga mendapat kesempatan pindah ke tempat lebih baik",
+                        "Negatif, menunjukkan ketidakadilan dan pemaksaan struktural",
+                        "Netral, sekadar mendeskripsikan perpindahan penduduk",
+                        "Ambigu, dapat diinterpretasikan positif atau negatif",
+                        "Teknis, merujuk pada terminologi urban planning"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Frase 'apropriasi visual tanpa substansi komunitas aslinya' dalam teks gentrifikasi menunjukkan kritik terhadap...",
+                    options: [
+                        "Kurangnya renovasi bangunan tua di Jakarta",
+                        "Penggunaan elemen visual budaya lokal tanpa mempertahankan komunitasnya",
+                        "Ketidakmampuan warga asli dalam beradaptasi",
+                        "Kualitas estetika kafe dan galeri seni",
+                        "Kenaikan harga properti yang wajar"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Pemerintah terus menggaungkan 'bonus demografi'—periode di mana proporsi penduduk usia produktif lebih besar daripada usia non-produktif. Secara teori, ini adalah peluang emas untuk akselerasi pembangunan. Namun, bonus dapat berubah menjadi bencana jika tidak dikelola dengan baik. Angka pengangguran terdidik yang tinggi menunjukkan bahwa lulusan perguruan tinggi tidak terserap pasar kerja. Ketika jutaan anak muda menganggur, energi produktif dapat berubah menjadi energi destruktif—sebagaimana pelajaran dari Arab Spring yang dipicu oleh frustrasi generasi muda.</i><br><br>Fungsi referensi Arab Spring dalam teks adalah...",
+                    options: [
+                        "Contoh keberhasilan bonus demografi di negara lain",
+                        "Peringatan historis tentang risiko jika bonus demografi gagal dikelola",
+                        "Perbandingan sistem politik Indonesia dengan Timur Tengah",
+                        "Bukti bahwa Indonesia akan mengalami revolusi",
+                        "Ilustrasi yang tidak relevan dengan konteks Indonesia"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Berdasarkan teks tentang bonus demografi, yang dimaksud dengan 'energi destruktif' adalah...",
+                    options: [
+                        "Semangat kerja yang berlebihan",
+                        "Potensi ketidakstabilan sosial-politik akibat pengangguran massal",
+                        "Kreativitas anak muda yang tidak terarah",
+                        "Persaingan kerja yang sehat",
+                        "Migrasi tenaga kerja ke luar negeri"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Selama beberapa dekade, pendekatan 'war on drugs' menjadi paradigma dominan dalam penanganan narkoba di seluruh dunia. Pengguna dikriminalisasi, dihukum penjara, bahkan dihukum mati di beberapa negara. Namun, data menunjukkan pendekatan ini gagal: angka pengguna tidak menurun signifikan, justru penjara penuh sesak dengan narapidana kasus narkoba minor. Beberapa negara, seperti Portugal, kini beralih ke pendekatan dekriminalisasi dan rehabilitasi—memperlakukan pengguna sebagai pasien, bukan kriminal. Hasilnya: angka overdosis turun, HIV di kalangan pengguna narkoba menurun, dan biaya penegakan hukum berkurang drastis.</i><br><br>Pola argumen dalam teks tersebut adalah...",
+                    options: [
+                        "Tesis → Antitesis → Sintesis",
+                        "Masalah → Solusi konvensional yang gagal → Solusi alternatif yang berhasil",
+                        "Deskripsi → Narasi → Eksposisi",
+                        "Kronologis dari masa lalu ke masa kini",
+                        "Umum → Khusus → Umum"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Penggunaan data tentang Portugal dalam teks 'war on drugs' berfungsi sebagai...",
+                    options: [
+                        "Anekdot yang tidak relevan",
+                        "Bukti empiris yang mendukung argumen perubahan paradigma",
+                        "Kritik terhadap kebijakan Portugal",
+                        "Perbandingan yang melemahkan argumen utama",
+                        "Informasi tambahan yang tidak memperkuat argumen"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Era post-truth ditandai dengan menurunnya pengaruh fakta objektif dalam membentuk opini publik, digantikan oleh emosi dan keyakinan personal. Dalam konteks ini, hoaks yang mengkonfirmasi prasangka seseorang lebih dipercaya daripada fakta yang menantangnya—sebuah fenomena yang disebut 'confirmation bias'. Literasi media yang mengajarkan cara memverifikasi informasi tidak cukup; diperlukan juga literasi emosional—kemampuan menyadari bahwa emosi memengaruhi cara kita menafsirkan informasi.</i><br><br>Menurut teks, literasi media saja tidak cukup karena...",
+                    options: [
+                        "Masyarakat terlalu malas untuk memverifikasi informasi",
+                        "Faktor emosional dalam penerimaan informasi perlu diatasi secara terpisah",
+                        "Hoaks semakin sulit dibedakan dari fakta",
+                        "Teknologi verifikasi belum tersedia",
+                        "Confirmation bias tidak dapat dihilangkan"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Implikasi dari teks tentang era post-truth terhadap pendidikan adalah perlunya...",
+                    options: [
+                        "Melarang penggunaan media sosial di sekolah",
+                        "Fokus hanya pada mata pelajaran sains dan matematika",
+                        "Integrasi pendidikan berpikir kritis dan kecerdasan emosional",
+                        "Menghilangkan semua informasi yang bersifat opini",
+                        "Menyerahkan verifikasi fakta kepada pemerintah"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Bacalah teks berikut!<br><br><i>Urbanisasi masif di kota-kota besar Indonesia menciptakan paradoks menarik. Di satu sisi, kota menawarkan akses ke pekerjaan, pendidikan, dan layanan kesehatan yang lebih baik. Di sisi lain, kaum urban sering terjebak dalam 'spatial inequality'—tinggal di permukiman kumuh tanpa sanitasi layak, menghabiskan 3-4 jam per hari untuk commuting, dan membayar biaya hidup yang tidak proporsional dengan penghasilan. Desa yang ditinggalkan pun mengalami stagnasi: tanpa tenaga kerja produktif, pertanian merana, dan yang tersisa adalah lansia dan anak-anak.</i><br><br>Struktur teks di atas menggunakan pola...",
+                    options: [
+                        "Sebab-akibat tunggal",
+                        "Kronologis linear",
+                        "Perbandingan dua sisi (perspektif ganda)",
+                        "Klasifikasi dan definisi",
+                        "Generalisasi dari contoh spesifik"
+                    ],
+                    answer: 2
+                }
+            ]
+        },
+        // ========== SUBTES 6: LITERASI BAHASA INGGRIS (20 SOAL) ==========
+        {
+            title: "Literasi Bahasa Inggris",
+            duration: 30 * 60,
+            questions: [
+                {
+                    text: "Read the following passage carefully.<br><br><i>The concept of 'degrowth' challenges the fundamental assumption that economic growth is always desirable. Proponents argue that perpetual growth on a finite planet is mathematically impossible and ecologically catastrophic. They advocate for a planned reduction in consumption and production in wealthy nations, allowing ecological systems to regenerate while improving quality of life through reduced working hours, stronger communities, and more equitable distribution of resources. Critics dismiss degrowth as utopian and economically naive, warning that any reduction in growth would trigger unemployment and poverty.</i><br><br>The main argument of degrowth proponents is that...",
+                    options: [
+                        "Economic growth should be accelerated in developing nations",
+                        "Unlimited economic growth is unsustainable and harmful to the planet",
+                        "Unemployment is an acceptable trade-off for environmental protection",
+                        "Quality of life is impossible without economic growth",
+                        "Wealthy nations should increase their consumption"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Based on the passage about degrowth, the word 'utopian' as used by critics implies that degrowth is...",
+                    options: [
+                        "A realistic and achievable goal",
+                        "Based on solid economic evidence",
+                        "Idealistic and impractical in the real world",
+                        "Supported by mainstream economists",
+                        "Already being implemented successfully"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Read the following passage.<br><br><i>The rise of remote work has prompted a reevaluation of urban real estate. Office buildings in central business districts, once prime investments, now face uncertain futures. Some cities report vacancy rates exceeding 20%. Conversely, residential areas with good internet connectivity—even in rural regions—have seen property values surge. This 'Zoom town' phenomenon suggests a potential decoupling of economic opportunity from geographic location. However, critics note that remote work benefits primarily knowledge workers, potentially exacerbating inequality between those who can work from anywhere and those tied to physical locations.</i><br><br>According to the passage, the 'Zoom town' phenomenon refers to...",
+                    options: [
+                        "The decline of urban office buildings",
+                        "Increased property values in areas suitable for remote work",
+                        "The invention of new video conferencing technology",
+                        "Migration of workers to central business districts",
+                        "The rise of coworking spaces in cities"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Based on the passage about remote work, which statement represents a limitation or concern mentioned by critics?",
+                    options: [
+                        "Remote work technology is not reliable enough",
+                        "Office buildings are being converted too slowly",
+                        "The benefits of remote work may widen social inequality",
+                        "Rural areas lack basic infrastructure",
+                        "Property values in cities are increasing too rapidly"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Read the following passage.<br><br><i>Microplastics have been found in the most remote corners of the Earth—from Arctic ice cores to the Mariana Trench. These tiny fragments, less than 5mm in size, originate from larger plastic waste that breaks down, as well as from synthetic clothing fibers released during washing. A recent study detected microplastics in human blood for the first time, raising concerns about potential health impacts. While the long-term effects remain unclear, preliminary research in animals suggests links to inflammation, cellular damage, and endocrine disruption. The ubiquity of microplastics means that avoiding exposure is virtually impossible.</i><br><br>The passage primarily aims to...",
+                    options: [
+                        "Provide solutions to eliminate microplastics from the environment",
+                        "Explain the sources and concerning presence of microplastics everywhere",
+                        "Compare microplastic pollution in different regions",
+                        "Argue that microplastics are harmless to human health",
+                        "Describe the manufacturing process of plastics"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Based on the passage, which is an accurate inference about the health effects of microplastics?",
+                    options: [
+                        "Scientists have conclusively proven microplastics cause cancer in humans.",
+                        "Microplastics have no impact on living organisms.",
+                        "The health impacts are not yet fully understood but early research is concerning.",
+                        "Only animals are affected by microplastics, not humans.",
+                        "Humans can easily avoid microplastic exposure through lifestyle changes."
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Read the following passage.<br><br><i>The global semiconductor shortage has exposed the fragility of modern supply chains. These tiny chips power everything from smartphones to medical devices to automobiles. Currently, Taiwan produces over 60% of the world's semiconductors, with a single company—TSMC—commanding more than 50% market share. This concentration creates geopolitical risks; any disruption to Taiwanese production—whether from natural disasters or political tensions—could paralyze global industries. Nations are now racing to build domestic chip manufacturing, but constructing a single fab costs upwards of $20 billion and takes years to become operational.</i><br><br>The main concern highlighted in the passage is...",
+                    options: [
+                        "The high cost of semiconductor manufacturing",
+                        "The overdependence on a single region for critical technology",
+                        "The environmental impact of chip production",
+                        "The declining quality of Taiwanese semiconductors",
+                        "Competition between smartphone manufacturers"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Based on the passage, which statement best describes the challenge of reducing dependence on Taiwan for semiconductors?",
+                    options: [
+                        "Other countries lack the technical expertise to produce chips",
+                        "Building alternative manufacturing capacity requires massive investment and time",
+                        "TSMC has refused to share its technology with other nations",
+                        "Consumers prefer chips made in Taiwan",
+                        "The shortage has already been resolved"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Read the following passage.<br><br><i>The attention economy has transformed human consciousness into a commodity. Every notification, every autoplay video, every infinite scroll is designed by teams of engineers and psychologists to maximize 'time on site.' Social media platforms employ 'variable reward schedules'—the same mechanism that makes slot machines addictive—to keep users engaged. The result is a generation struggling with shortened attention spans and difficulty engaging in deep, focused work. Some researchers argue that we are witnessing a fundamental rewiring of human cognition, with implications for education, democracy, and mental health that we are only beginning to understand.</i><br><br>The comparison to slot machines in the passage serves to...",
+                    options: [
+                        "Suggest that social media can be profitable like gambling",
+                        "Illustrate how platforms use addictive mechanisms to retain users",
+                        "Argue that gambling should be banned along with social media",
+                        "Show that slot machines are less harmful than social media",
+                        "Demonstrate the entertainment value of both activities"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "According to the passage about the attention economy, which is a stated consequence of platform design?",
+                    options: [
+                        "Increased productivity in workplaces",
+                        "Improved memory and learning capabilities",
+                        "Difficulty with sustained, deep focus",
+                        "Greater democratic participation",
+                        "Enhanced mental health among young people"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Read the following passage.<br><br><i>Nuclear fusion—the process that powers the sun—has long been considered the 'holy grail' of clean energy. Unlike nuclear fission, which splits atoms and produces radioactive waste, fusion combines light atoms (typically hydrogen isotopes) and generates vastly more energy with minimal waste. For decades, critics joked that fusion is 'always 30 years away.' However, recent breakthroughs suggest that timeline may finally be shrinking. In December 2022, scientists at the National Ignition Facility achieved 'ignition'—producing more energy from fusion than the lasers used to trigger it. While commercial viability remains distant, this milestone proves that net-positive fusion energy is physically achievable.</i><br><br>The phrase 'holy grail' in the context of the passage means...",
+                    options: [
+                        "A religious artifact sought by scientists",
+                        "An unattainable and mythical goal",
+                        "A highly sought-after ultimate solution",
+                        "An outdated and abandoned technology",
+                        "A controversial and disputed concept"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Based on the passage, the significance of the 2022 achievement at the National Ignition Facility is that...",
+                    options: [
+                        "Commercial fusion power plants are now operational",
+                        "Fusion energy production exceeded the energy input for the first time",
+                        "Radioactive waste from fusion has been completely eliminated",
+                        "The cost of fusion energy is now competitive with fossil fuels",
+                        "Scientists have abandoned research into nuclear fission"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Read the following passage.<br><br><i>The concept of 'universal basic income' (UBI)—providing every citizen with a regular cash payment regardless of employment status—has gained traction across the political spectrum. Proponents from the left see it as a tool for reducing poverty and inequality. Proponents from the right view it as a more efficient replacement for the complex web of existing welfare programs. Pilot programs in Finland, Kenya, and various U.S. cities have shown promising results: recipients did not stop working (as critics feared) but instead pursued education, entrepreneurship, and caregiving. However, questions about funding mechanisms and potential inflationary effects remain unresolved.</i><br><br>According to the passage, pilot programs for UBI have demonstrated that...",
+                    options: [
+                        "Recipients became lazy and stopped seeking employment",
+                        "The programs were too expensive to sustain",
+                        "Recipients used the income productively without abandoning work",
+                        "UBI caused significant inflation in test areas",
+                        "Only wealthy individuals benefited from the payments"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "The passage suggests that UBI has 'gained traction across the political spectrum' because...",
+                    options: [
+                        "All political parties have identical reasons for supporting it",
+                        "Different political perspectives find distinct reasons to support it",
+                        "Politicians are forced by law to consider UBI",
+                        "The concept was invented by a bipartisan committee",
+                        "Opposition to UBI has completely disappeared"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Read the following passage.<br><br><i>Synthetic biology promises to revolutionize medicine, agriculture, and manufacturing by engineering organisms to perform specific functions. Scientists have already created bacteria that produce insulin, yeast that synthesize artemisinin (an anti-malarial drug), and algae that generate biofuels. The potential applications seem limitless: crops engineered to fix nitrogen and eliminate the need for fertilizers, microbes that consume plastic waste, even 'living materials' that can self-repair. However, the same tools that enable these benefits could potentially be misused to create novel pathogens or invasive species, raising profound questions about biosecurity and governance.</i><br><br>The passage presents synthetic biology as...",
+                    options: [
+                        "A purely beneficial technology with no risks",
+                        "A dangerous technology that should be banned",
+                        "A promising field with both significant benefits and serious risks",
+                        "An unproven concept with no practical applications",
+                        "A technology only useful in medical applications"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Based on the passage, which is NOT mentioned as an existing or potential application of synthetic biology?",
+                    options: [
+                        "Bacteria that produce insulin",
+                        "Algae that generate biofuels",
+                        "Crops that don't need fertilizers",
+                        "Robots that perform surgery",
+                        "Microbes that consume plastic waste"
+                    ],
+                    answer: 3
+                },
+                {
+                    text: "Read the following passage.<br><br><i>The 'right to be forgotten'—the ability to have personal information removed from search engines and databases—has become a contentious legal battleground. The European Union enshrined this right in its General Data Protection Regulation (GDPR), allowing individuals to request deletion of outdated or irrelevant data about themselves. Proponents argue this protects privacy and allows people to move beyond past mistakes. Critics, particularly journalists and free speech advocates, warn that it enables powerful individuals to sanitize their histories and undermines the public's right to access information. The tension between privacy and transparency has no easy resolution.</i><br><br>The central conflict described in the passage is between...",
+                    options: [
+                        "The European Union and the United States",
+                        "Individual privacy rights and public access to information",
+                        "Search engines and traditional media",
+                        "Journalists and politicians",
+                        "Technology companies and governments"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "According to critics mentioned in the passage, a potential negative consequence of the 'right to be forgotten' is...",
+                    options: [
+                        "Increased data storage costs for companies",
+                        "Difficulty in protecting personal information",
+                        "Allowing people to hide important information about themselves from the public",
+                        "Encouraging more people to share information online",
+                        "Strengthening freedom of the press"
+                    ],
+                    answer: 2
+                },
+                {
+                    text: "Read the following passage.<br><br><i>Rewilding—the large-scale restoration of ecosystems to allow natural processes to resume—represents a paradigm shift in conservation. Rather than managing nature to preserve a specific 'baseline' state, rewilding aims to reintroduce keystone species and step back, allowing ecosystems to evolve dynamically. The reintroduction of wolves to Yellowstone National Park exemplifies this approach: wolves controlled elk populations, which allowed vegetation to recover, which stabilized riverbanks, which altered the very course of rivers—a phenomenon called 'trophic cascade.' Critics argue that rewilding ignores human communities who depend on land use and romanticizes a pre-human wilderness that never truly existed.</i><br><br>The 'trophic cascade' described in the passage illustrates...",
+                    options: [
+                        "The negative effects of introducing predators to an ecosystem",
+                        "How a single species can trigger widespread changes throughout an ecosystem",
+                        "The failure of the wolf reintroduction program",
+                        "Why ecosystems should be managed to maintain a fixed state",
+                        "The importance of controlling elk populations through hunting"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Based on the passage, critics of rewilding would most likely argue that...",
+                    options: [
+                        "Wolves should be reintroduced to more national parks",
+                        "Conservation should focus only on endangered species",
+                        "The approach overlooks the needs of local human populations",
+                        "Ecosystems benefit from human intervention and management",
+                        "Trophic cascades are scientifically unproven"
+                    ],
+                    answer: 2
+                }
+            ]
+        },
+        // ========== SUBTES 7: PENALARAN MATEMATIKA (20 SOAL) ==========
+        {
+            title: "Penalaran Matematika",
+            duration: 30 * 60,
+            questions: [
+                {
+                    text: "Sebuah perusahaan e-commerce menawarkan promo: diskon 20% untuk pembelian pertama, kemudian cashback 15% dari harga setelah diskon. Jika harga asli barang adalah Rp500.000, berapa total penghematan yang didapat pembeli?",
+                    options: ["Rp160.000", "Rp175.000", "Rp140.000", "Rp185.000", "Rp190.000"],
+                    answer: 0
+                },
+                {
+                    text: "Sebuah startup mengalami pertumbuhan pengguna sebagai berikut: bulan ke-1 memiliki 1.000 pengguna, dan setiap bulan pengguna baru adalah 80% dari total pengguna bulan sebelumnya. Berapa total pengguna di akhir bulan ke-3?",
+                    options: ["2.440", "3.080", "3.440", "4.080", "2.800"],
+                    answer: 2
+                },
+                {
+                    text: "Sebuah tangki air berbentuk tabung dengan jari-jari 2 meter dan tinggi 5 meter memiliki kebocoran yang menyebabkan air turun 10 cm per jam. Jika pompa pengisi dapat mengalirkan 0,5 m³ air per jam, apakah tangki akan penuh atau kosong setelah 24 jam jika awalnya setengah penuh? (π = 3,14)",
+                    options: [
+                        "Penuh, dengan kelebihan 3,44 m³",
+                        "Level air meningkat sekitar 1,74 meter dari level awal",
+                        "Level air turun sekitar 0,4 meter dari level awal",
+                        "Level air tetap karena input = output",
+                        "Kosong, dengan kekurangan 2,56 m³"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Seorang investor memiliki dua pilihan investasi:<br>A: Modal Rp10 juta dengan return 12% per tahun, bunga majemuk<br>B: Modal Rp10 juta dengan return Rp1,5 juta tetap per tahun<br><br>Setelah berapa tahun investasi A akan menghasilkan total yang lebih besar daripada B?",
+                    options: ["Tahun ke-4", "Tahun ke-5", "Tahun ke-6", "Tahun ke-3", "Tahun ke-7"],
+                    answer: 1
+                },
+                {
+                    text: "Sebuah drone bergerak dari titik A ke B dengan kecepatan 40 km/jam melawan arah angin. Saat kembali dari B ke A dengan arah angin, kecepatannya 60 km/jam. Jika jarak A-B adalah 120 km, berapa waktu total perjalanan pulang-pergi?",
+                    options: ["4 jam", "5 jam", "4,5 jam", "5,5 jam", "6 jam"],
+                    answer: 1
+                },
+                {
+                    text: "Sebuah toko online mencatat bahwa 30% pengunjung menambahkan produk ke keranjang, dan dari yang menambahkan ke keranjang, 40% melakukan pembelian. Jika toko ingin mencapai 600 transaksi per hari, berapa banyak pengunjung yang dibutuhkan?",
+                    options: ["4.000", "5.000", "6.000", "7.500", "8.000"],
+                    answer: 1
+                },
+                {
+                    text: "Dalam sebuah survei, 120 orang ditanya tentang preferensi media sosial:<br>- 70 orang menggunakan Instagram<br>- 65 orang menggunakan TikTok<br>- 55 orang menggunakan Twitter<br>- 30 orang menggunakan ketiganya<br>- 15 orang tidak menggunakan ketiganya<br>- 40 orang hanya menggunakan satu platform<br><br>Berapa orang yang menggunakan tepat dua platform?",
+                    options: ["35", "40", "45", "50", "55"],
+                    answer: 0
+                },
+                {
+                    text: "Sebuah perusahaan memiliki data penjualan 5 bulan terakhir (dalam juta rupiah): 120, 135, 125, 145, x. Jika median dan mean dari data tersebut sama, maka nilai x adalah...",
+                    options: ["125", "130", "135", "140", "150"],
+                    answer: 2
+                },
+                {
+                    text: "Sebuah lapangan berbentuk persegi panjang dengan keliling 80 meter akan dipasang lampu di sekeliling tepinya dengan jarak antar lampu 4 meter. Jika panjang lapangan 10 meter lebih besar dari lebarnya, berapa total lampu yang dibutuhkan?",
+                    options: ["18", "20", "22", "24", "16"],
+                    answer: 1
+                },
+                {
+                    text: "Dalam sebuah kelas, rata-rata nilai matematika adalah 72. Jika 5 siswa dengan nilai tertinggi (masing-masing 95, 92, 90, 88, 85) tidak diikutsertakan, rata-rata turun menjadi 68. Berapa banyak siswa dalam kelas tersebut?",
+                    options: ["25", "30", "35", "40", "45"],
+                    answer: 1
+                },
+                {
+                    text: "Sebuah perusahaan taksi online menerapkan tarif: biaya dasar Rp5.000 + Rp3.000/km untuk 5 km pertama + Rp2.500/km untuk km selanjutnya. Pesaing menawarkan: biaya dasar Rp8.000 + Rp2.600/km (flat). Pada jarak berapa km kedua tarif menjadi sama?",
+                    options: ["10 km", "15 km", "20 km", "25 km", "12 km"],
+                    answer: 2
+                },
+                {
+                    text: "Sebuah gedung memiliki 10 lantai dengan lift yang dapat menampung maksimal 8 orang atau 600 kg. Rata-rata berat penumpang adalah 70 kg. Jika ada 25 orang yang ingin naik dari lantai dasar dan lift harus berhenti di setiap lantai (memakan waktu 30 detik per lantai), berapa waktu minimum untuk mengangkut semua orang ke lantai 10?",
+                    options: ["12 menit", "15 menit", "18 menit", "21 menit", "24 menit"],
+                    answer: 1
+                },
+                {
+                    text: "Dalam investasi saham, diketahui:<br>- Saham A: harga Rp1.000, potensi naik 20% atau turun 10% dengan peluang masing-masing 60% dan 40%<br>- Saham B: harga Rp1.000, potensi naik 40% atau turun 30% dengan peluang masing-masing 50% dan 50%<br><br>Expected return (return harapan) yang lebih tinggi adalah...",
+                    options: ["Saham A dengan 8%", "Saham B dengan 5%", "Saham A dengan 12%", "Saham B dengan 8%", "Sama-sama 8%"],
+                    answer: 0
+                },
+                {
+                    text: "Sebuah proyek konstruksi dapat diselesaikan oleh:<br>- 4 pekerja senior dalam 30 hari<br>- 6 pekerja junior dalam 40 hari<br><br>Jika proyek dikerjakan oleh 2 pekerja senior dan 3 pekerja junior bersama-sama, berapa hari yang dibutuhkan?",
+                    options: ["20 hari", "24 hari", "28 hari", "32 hari", "18 hari"],
+                    answer: 1
+                },
+                {
+                    text: "Sebuah reservoir air berbentuk prisma dengan alas segitiga siku-siku (sisi siku-siku 6 m dan 8 m) dan tinggi 5 m. Air dialirkan dengan debit 2 m³/menit. Berapa lama waktu untuk mengisi reservoir dari kosong hingga penuh?",
+                    options: ["60 menit", "50 menit", "48 menit", "72 menit", "80 menit"],
+                    answer: 0
+                },
+                {
+                    text: "Sebuah toko menjual 3 jenis paket internet:<br>- Paket A: 5 GB seharga Rp50.000<br>- Paket B: 12 GB seharga Rp100.000<br>- Paket C: 30 GB seharga Rp200.000<br><br>Jika seseorang membutuhkan tepat 47 GB dengan biaya seminimal mungkin, kombinasi paket apa yang harus dibeli?",
+                    options: [
+                        "1C + 1B + 1A = Rp350.000",
+                        "2C = Rp400.000 (60 GB)",
+                        "1C + 2B + 1A = Rp450.000",
+                        "4B + 1A = Rp450.000 (53 GB)",
+                        "1C + 1B + 2A = Rp400.000"
+                    ],
+                    answer: 0
+                },
+                {
+                    text: "Sebuah perusahaan memiliki data gaji karyawan (dalam juta rupiah): 5, 6, 6, 7, 8, 8, 8, 10, 12, 50.<br><br>Ukuran pemusatan data yang paling tepat untuk merepresentasikan gaji 'tipikal' di perusahaan tersebut adalah...",
+                    options: [
+                        "Mean, karena mempertimbangkan semua data",
+                        "Median, karena tidak terpengaruh oleh outlier",
+                        "Modus, karena menunjukkan nilai yang paling sering muncul",
+                        "Range, karena menunjukkan sebaran data",
+                        "Varians, karena menunjukkan keragaman data"
+                    ],
+                    answer: 1
+                },
+                {
+                    text: "Dalam sebuah kompetisi coding, seorang peserta harus menyelesaikan 5 soal dalam 3 jam. Probabilitas berhasil menyelesaikan setiap soal adalah 0,7 dan independen. Berapa probabilitas peserta menyelesaikan minimal 4 soal?",
+                    options: ["0,36015", "0,52822", "0,83193", "0,16807", "0,47178"],
+                    answer: 1
+                },
+                {
+                    text: "Sebuah kotak berisi 5 bola merah bernomor 1-5 dan 5 bola biru bernomor 1-5. Dua bola diambil secara acak. Berapa peluang kedua bola memiliki nomor yang sama?",
+                    options: ["1/9", "5/45", "1/18", "2/9", "5/90"],
+                    answer: 0
+                },
+                {
+                    text: "Seorang pedagang membeli 100 kg beras dengan harga Rp12.000/kg. Ia merencanakan menjual dengan untung 25%. Namun, 10 kg beras rusak dan harus dibuang. Berapa harga jual per kg agar tetap mendapat untung 25% dari total modal?",
+                    options: [
+                        "Rp15.000",
+                        "Rp16.667",
+                        "Rp17.500",
+                        "Rp18.000",
+                        "Rp16.000"
+                    ],
+                    answer: 1
+                }
+            ]
+        }
+    ];
+
+    let currentSubtestIndex = 0; let currentQuestionIndex = 0;
+    let timerInterval; let timeLeft;
+    let userAnswers = utbkData.map(subtes => new Array(subtes.questions.length).fill(null));
+
+    function initTryout() { startSubtest(0); }
+
+    function startSubtest(index) {
+        currentSubtestIndex = index; currentQuestionIndex = 0;
+        let currentSubtest = utbkData[currentSubtestIndex];
+        document.getElementById('subtesTitle').textContent = currentSubtest.title;
+        document.getElementById('subtesProgress').textContent = `Subtes ${currentSubtestIndex + 1} dari ${utbkData.length}`;
+        timeLeft = currentSubtest.duration;
+        clearInterval(timerInterval); startTimer(); loadQuestion();
+    }
+
+    function loadQuestion() {
+        const subtes = utbkData[currentSubtestIndex]; const q = subtes.questions[currentQuestionIndex];
+        document.getElementById('questionNumber').textContent = `Soal No. ${currentQuestionIndex + 1} / ${subtes.questions.length}`;
+        document.getElementById('questionText').innerHTML = q.text; 
+        
+        document.getElementById('progressBar').style.width = `${((currentQuestionIndex + 1) / subtes.questions.length) * 100}%`;
+        const optionsList = document.getElementById('optionsList'); optionsList.innerHTML = ''; 
+        
+        q.options.forEach((opt, index) => {
+            const li = document.createElement('li');
+            const isChecked = userAnswers[currentSubtestIndex][currentQuestionIndex] === index ? "checked" : "";
+            li.innerHTML = `<label><input type="radio" name="option" value="${index}" ${isChecked} onchange="saveAnswer(${index})"><span>${opt}</span></label>`;
+            optionsList.appendChild(li);
+        });
+
+        document.getElementById('btnPrev').disabled = currentQuestionIndex === 0;
+        if (currentQuestionIndex === subtes.questions.length - 1) {
+            document.getElementById('btnNext').style.display = 'none';
+            document.getElementById('btnFinishSubtest').style.display = 'block';
+        } else {
+            document.getElementById('btnNext').style.display = 'block';
+            document.getElementById('btnFinishSubtest').style.display = 'none';
+        }
+    }
+
+    function saveAnswer(index) { userAnswers[currentSubtestIndex][currentQuestionIndex] = index; }
+    function nextQuestion() { if (currentQuestionIndex < utbkData[currentSubtestIndex].questions.length - 1) { currentQuestionIndex++; loadQuestion(); } }
+    function prevQuestion() { if (currentQuestionIndex > 0) { currentQuestionIndex--; loadQuestion(); } }
+
+    function nextSubtest(isTimeUp = false) {
+        if (!isTimeUp && !confirm("Yakin ingin menyelesaikan subtes ini? Anda TIDAK BISA kembali ke soal sebelumnya.")) return;
+        if (currentSubtestIndex < utbkData.length - 1) {
+            alert(`Sesi ${utbkData[currentSubtestIndex].title} selesai. Lanjut ke subtes berikutnya!`);
+            startSubtest(currentSubtestIndex + 1);
+        } else { finishTryout(); }
+    }
+
+    function startTimer() {
+        const timeDisplay = document.getElementById('timeDisplay');
+        timerInterval = setInterval(() => {
+            if (timeLeft <= 0) { clearInterval(timerInterval); nextSubtest(true); return; }
+            let h = Math.floor(timeLeft / 3600), m = Math.floor((timeLeft % 3600) / 60), s = timeLeft % 60;
+            timeDisplay.textContent = `${h > 0 ? (h < 10 ? '0'+h : h) + ':' : ''}${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+            timeLeft--;
+        }, 1000);
+    }
+
+    function finishTryout() {
+        clearInterval(timerInterval);
+        document.getElementById('quizContainer').style.display = 'none';
+        document.getElementById('resultContainer').style.display = 'block';
+        document.getElementById('hasilNama').textContent = namaPeserta;
+        document.getElementById('hasilSekolah').textContent = asalSekolah;
+
+        const tbody = document.getElementById('resultTableBody');
+        let totalCorrect = 0, totalQuestions = 0, detailRekap = "";
+
+        utbkData.forEach((subtes, sIndex) => {
+            let subCorrect = 0, subWrong = 0, subEmpty = 0;
+            subtes.questions.forEach((q, qIndex) => {
+                totalQuestions++;
+                const userAnswer = userAnswers[sIndex][qIndex];
+                if (userAnswer === null) subEmpty++;
+                else if (userAnswer === q.answer) { subCorrect++; totalCorrect++; }
+                else subWrong++;
+            });
+            detailRekap += `${subtes.title}: B=${subCorrect}, S=${subWrong}, K=${subEmpty} | `;
+            tbody.innerHTML += `<tr><td class="text-left" style="font-weight:600;">${subtes.title}</td><td>${subtes.questions.length}</td><td style="color:#10b981;font-weight:700;">${subCorrect}</td><td style="color:#ef4444;font-weight:700;">${subWrong}</td><td style="color:#94a3b8;font-weight:600;">${subEmpty}</td></tr>`;
+        });
+
+        const finalScore = Math.round((totalCorrect / totalQuestions) * 1000);
+        document.getElementById('totalScoreDisplay').textContent = finalScore;
+        window.scrollTo(0, 0);
+
+        // --- PENGIRIMAN DATA KE GOOGLE SHEETS & GMAIL ---
+        const webAppUrl = "URL_WEB_APP_ANDA_DISINI"; 
+
+        if (webAppUrl !== "URL_WEB_APP_ANDA_DISINI") {
+            fetch(webAppUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nama: namaPeserta, sekolah: asalSekolah, skor: finalScore, detail: detailRekap })
+            }).then(() => console.log("Berhasil dikirim ke Gmail!")).catch(err => console.error("Gagal mengirim:", err));
+        }
+    }
+
+    // --- ANTI-CHEAT ---
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key)) || (e.ctrlKey && ['c', 'x', 'a', 'p', 's', 'u'].includes(e.key))) { e.preventDefault(); }
+    });
+</script>
+</body>
+</html>
